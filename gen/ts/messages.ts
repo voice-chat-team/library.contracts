@@ -122,7 +122,6 @@ export interface AddReactionResponse {
 export interface GetReactionUsersRequest {
   guildId: string;
   messageId: string;
-  /** Empty emoji returns reactions of all types. */
   emoji: string;
   userId: string;
   cursor?: string | undefined;

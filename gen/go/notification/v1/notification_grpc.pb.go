@@ -19,7 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	NotificationService_EnqueueMessagePush_FullMethodName            = "/notification.v1.NotificationService/EnqueueMessagePush"
+	NotificationService_EnqueuePush_FullMethodName                   = "/notification.v1.NotificationService/EnqueuePush"
 	NotificationService_RegisterPushDevice_FullMethodName            = "/notification.v1.NotificationService/RegisterPushDevice"
 	NotificationService_UnregisterPushDevice_FullMethodName          = "/notification.v1.NotificationService/UnregisterPushDevice"
 	NotificationService_SendNotification_FullMethodName              = "/notification.v1.NotificationService/SendNotification"
@@ -33,8 +33,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type NotificationServiceClient interface {
-	// Persists the job before acknowledging. Repeated message_id is a no-op.
-	EnqueueMessagePush(ctx context.Context, in *EnqueueMessagePushRequest, opts ...grpc.CallOption) (*EnqueueMessagePushResponse, error)
+	EnqueuePush(ctx context.Context, in *EnqueuePushRequest, opts ...grpc.CallOption) (*EnqueuePushResponse, error)
 	RegisterPushDevice(ctx context.Context, in *RegisterPushDeviceRequest, opts ...grpc.CallOption) (*RegisterPushDeviceResponse, error)
 	UnregisterPushDevice(ctx context.Context, in *UnregisterPushDeviceRequest, opts ...grpc.CallOption) (*UnregisterPushDeviceResponse, error)
 	SendNotification(ctx context.Context, in *SendNotificationRequest, opts ...grpc.CallOption) (*SendNotificationResponse, error)
@@ -52,10 +51,10 @@ func NewNotificationServiceClient(cc grpc.ClientConnInterface) NotificationServi
 	return &notificationServiceClient{cc}
 }
 
-func (c *notificationServiceClient) EnqueueMessagePush(ctx context.Context, in *EnqueueMessagePushRequest, opts ...grpc.CallOption) (*EnqueueMessagePushResponse, error) {
+func (c *notificationServiceClient) EnqueuePush(ctx context.Context, in *EnqueuePushRequest, opts ...grpc.CallOption) (*EnqueuePushResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EnqueueMessagePushResponse)
-	err := c.cc.Invoke(ctx, NotificationService_EnqueueMessagePush_FullMethodName, in, out, cOpts...)
+	out := new(EnqueuePushResponse)
+	err := c.cc.Invoke(ctx, NotificationService_EnqueuePush_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -136,8 +135,7 @@ func (c *notificationServiceClient) ExpireInvitationNotifications(ctx context.Co
 // All implementations must embed UnimplementedNotificationServiceServer
 // for forward compatibility.
 type NotificationServiceServer interface {
-	// Persists the job before acknowledging. Repeated message_id is a no-op.
-	EnqueueMessagePush(context.Context, *EnqueueMessagePushRequest) (*EnqueueMessagePushResponse, error)
+	EnqueuePush(context.Context, *EnqueuePushRequest) (*EnqueuePushResponse, error)
 	RegisterPushDevice(context.Context, *RegisterPushDeviceRequest) (*RegisterPushDeviceResponse, error)
 	UnregisterPushDevice(context.Context, *UnregisterPushDeviceRequest) (*UnregisterPushDeviceResponse, error)
 	SendNotification(context.Context, *SendNotificationRequest) (*SendNotificationResponse, error)
@@ -155,8 +153,8 @@ type NotificationServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedNotificationServiceServer struct{}
 
-func (UnimplementedNotificationServiceServer) EnqueueMessagePush(context.Context, *EnqueueMessagePushRequest) (*EnqueueMessagePushResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnqueueMessagePush not implemented")
+func (UnimplementedNotificationServiceServer) EnqueuePush(context.Context, *EnqueuePushRequest) (*EnqueuePushResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnqueuePush not implemented")
 }
 func (UnimplementedNotificationServiceServer) RegisterPushDevice(context.Context, *RegisterPushDeviceRequest) (*RegisterPushDeviceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RegisterPushDevice not implemented")
@@ -200,20 +198,20 @@ func RegisterNotificationServiceServer(s grpc.ServiceRegistrar, srv Notification
 	s.RegisterService(&NotificationService_ServiceDesc, srv)
 }
 
-func _NotificationService_EnqueueMessagePush_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EnqueueMessagePushRequest)
+func _NotificationService_EnqueuePush_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EnqueuePushRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(NotificationServiceServer).EnqueueMessagePush(ctx, in)
+		return srv.(NotificationServiceServer).EnqueuePush(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: NotificationService_EnqueueMessagePush_FullMethodName,
+		FullMethod: NotificationService_EnqueuePush_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(NotificationServiceServer).EnqueueMessagePush(ctx, req.(*EnqueueMessagePushRequest))
+		return srv.(NotificationServiceServer).EnqueuePush(ctx, req.(*EnqueuePushRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -352,8 +350,8 @@ var NotificationService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*NotificationServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "EnqueueMessagePush",
-			Handler:    _NotificationService_EnqueueMessagePush_Handler,
+			MethodName: "EnqueuePush",
+			Handler:    _NotificationService_EnqueuePush_Handler,
 		},
 		{
 			MethodName: "RegisterPushDevice",

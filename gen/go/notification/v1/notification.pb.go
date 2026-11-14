@@ -76,34 +76,32 @@ func (NotificationType) EnumDescriptor() ([]byte, []int) {
 	return file_notification_proto_rawDescGZIP(), []int{0}
 }
 
-type EnqueueMessagePushRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	MessageId     string                 `protobuf:"bytes,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
-	GuildId       string                 `protobuf:"bytes,2,opt,name=guild_id,json=guildId,proto3" json:"guild_id,omitempty"`
-	ChannelId     string                 `protobuf:"bytes,3,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
-	SenderId      string                 `protobuf:"bytes,4,opt,name=sender_id,json=senderId,proto3" json:"sender_id,omitempty"`
-	SenderName    string                 `protobuf:"bytes,5,opt,name=sender_name,json=senderName,proto3" json:"sender_name,omitempty"`
-	ChannelName   string                 `protobuf:"bytes,6,opt,name=channel_name,json=channelName,proto3" json:"channel_name,omitempty"`
-	Body          string                 `protobuf:"bytes,7,opt,name=body,proto3" json:"body,omitempty"`
-	CreatedAt     string                 `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"` // ISO 8601, original message creation time
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+type EnqueuePushRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title            string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Body             string                 `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	CreatedAt        string                 `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Data             *PushData              `protobuf:"bytes,5,opt,name=data,proto3" json:"data,omitempty"`
+	RecipientUserIds []string               `protobuf:"bytes,6,rep,name=recipient_user_ids,json=recipientUserIds,proto3" json:"recipient_user_ids,omitempty"` // ID пользоватлей, для которых надо отправить уведомление
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
-func (x *EnqueueMessagePushRequest) Reset() {
-	*x = EnqueueMessagePushRequest{}
+func (x *EnqueuePushRequest) Reset() {
+	*x = EnqueuePushRequest{}
 	mi := &file_notification_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *EnqueueMessagePushRequest) String() string {
+func (x *EnqueuePushRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*EnqueueMessagePushRequest) ProtoMessage() {}
+func (*EnqueuePushRequest) ProtoMessage() {}
 
-func (x *EnqueueMessagePushRequest) ProtoReflect() protoreflect.Message {
+func (x *EnqueuePushRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_notification_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -115,88 +113,77 @@ func (x *EnqueueMessagePushRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use EnqueueMessagePushRequest.ProtoReflect.Descriptor instead.
-func (*EnqueueMessagePushRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use EnqueuePushRequest.ProtoReflect.Descriptor instead.
+func (*EnqueuePushRequest) Descriptor() ([]byte, []int) {
 	return file_notification_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *EnqueueMessagePushRequest) GetMessageId() string {
+func (x *EnqueuePushRequest) GetId() string {
 	if x != nil {
-		return x.MessageId
+		return x.Id
 	}
 	return ""
 }
 
-func (x *EnqueueMessagePushRequest) GetGuildId() string {
+func (x *EnqueuePushRequest) GetTitle() string {
 	if x != nil {
-		return x.GuildId
+		return x.Title
 	}
 	return ""
 }
 
-func (x *EnqueueMessagePushRequest) GetChannelId() string {
-	if x != nil {
-		return x.ChannelId
-	}
-	return ""
-}
-
-func (x *EnqueueMessagePushRequest) GetSenderId() string {
-	if x != nil {
-		return x.SenderId
-	}
-	return ""
-}
-
-func (x *EnqueueMessagePushRequest) GetSenderName() string {
-	if x != nil {
-		return x.SenderName
-	}
-	return ""
-}
-
-func (x *EnqueueMessagePushRequest) GetChannelName() string {
-	if x != nil {
-		return x.ChannelName
-	}
-	return ""
-}
-
-func (x *EnqueueMessagePushRequest) GetBody() string {
+func (x *EnqueuePushRequest) GetBody() string {
 	if x != nil {
 		return x.Body
 	}
 	return ""
 }
 
-func (x *EnqueueMessagePushRequest) GetCreatedAt() string {
+func (x *EnqueuePushRequest) GetCreatedAt() string {
 	if x != nil {
 		return x.CreatedAt
 	}
 	return ""
 }
 
-type EnqueueMessagePushResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+func (x *EnqueuePushRequest) GetData() *PushData {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *EnqueuePushRequest) GetRecipientUserIds() []string {
+	if x != nil {
+		return x.RecipientUserIds
+	}
+	return nil
+}
+
+type PushData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Payload:
+	//
+	//	*PushData_Message
+	Payload       isPushData_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *EnqueueMessagePushResponse) Reset() {
-	*x = EnqueueMessagePushResponse{}
+func (x *PushData) Reset() {
+	*x = PushData{}
 	mi := &file_notification_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *EnqueueMessagePushResponse) String() string {
+func (x *PushData) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*EnqueueMessagePushResponse) ProtoMessage() {}
+func (*PushData) ProtoMessage() {}
 
-func (x *EnqueueMessagePushResponse) ProtoReflect() protoreflect.Message {
+func (x *PushData) ProtoReflect() protoreflect.Message {
 	mi := &file_notification_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -208,12 +195,143 @@ func (x *EnqueueMessagePushResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use EnqueueMessagePushResponse.ProtoReflect.Descriptor instead.
-func (*EnqueueMessagePushResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use PushData.ProtoReflect.Descriptor instead.
+func (*PushData) Descriptor() ([]byte, []int) {
 	return file_notification_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *EnqueueMessagePushResponse) GetStatus() bool {
+func (x *PushData) GetPayload() isPushData_Payload {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *PushData) GetMessage() *MessagePushData {
+	if x != nil {
+		if x, ok := x.Payload.(*PushData_Message); ok {
+			return x.Message
+		}
+	}
+	return nil
+}
+
+type isPushData_Payload interface {
+	isPushData_Payload()
+}
+
+type PushData_Message struct {
+	Message *MessagePushData `protobuf:"bytes,1,opt,name=message,proto3,oneof"`
+}
+
+func (*PushData_Message) isPushData_Payload() {}
+
+type MessagePushData struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MessageId     string                 `protobuf:"bytes,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	GuildId       string                 `protobuf:"bytes,2,opt,name=guild_id,json=guildId,proto3" json:"guild_id,omitempty"`
+	ChannelId     string                 `protobuf:"bytes,3,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
+	SenderId      string                 `protobuf:"bytes,4,opt,name=sender_id,json=senderId,proto3" json:"sender_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MessagePushData) Reset() {
+	*x = MessagePushData{}
+	mi := &file_notification_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessagePushData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessagePushData) ProtoMessage() {}
+
+func (x *MessagePushData) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessagePushData.ProtoReflect.Descriptor instead.
+func (*MessagePushData) Descriptor() ([]byte, []int) {
+	return file_notification_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *MessagePushData) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *MessagePushData) GetGuildId() string {
+	if x != nil {
+		return x.GuildId
+	}
+	return ""
+}
+
+func (x *MessagePushData) GetChannelId() string {
+	if x != nil {
+		return x.ChannelId
+	}
+	return ""
+}
+
+func (x *MessagePushData) GetSenderId() string {
+	if x != nil {
+		return x.SenderId
+	}
+	return ""
+}
+
+type EnqueuePushResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EnqueuePushResponse) Reset() {
+	*x = EnqueuePushResponse{}
+	mi := &file_notification_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EnqueuePushResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnqueuePushResponse) ProtoMessage() {}
+
+func (x *EnqueuePushResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnqueuePushResponse.ProtoReflect.Descriptor instead.
+func (*EnqueuePushResponse) Descriptor() ([]byte, []int) {
+	return file_notification_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *EnqueuePushResponse) GetStatus() bool {
 	if x != nil {
 		return x.Status
 	}
@@ -232,7 +350,7 @@ type RegisterPushDeviceRequest struct {
 
 func (x *RegisterPushDeviceRequest) Reset() {
 	*x = RegisterPushDeviceRequest{}
-	mi := &file_notification_proto_msgTypes[2]
+	mi := &file_notification_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -244,7 +362,7 @@ func (x *RegisterPushDeviceRequest) String() string {
 func (*RegisterPushDeviceRequest) ProtoMessage() {}
 
 func (x *RegisterPushDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[2]
+	mi := &file_notification_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -257,7 +375,7 @@ func (x *RegisterPushDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterPushDeviceRequest.ProtoReflect.Descriptor instead.
 func (*RegisterPushDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{2}
+	return file_notification_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RegisterPushDeviceRequest) GetUserId() string {
@@ -297,7 +415,7 @@ type RegisterPushDeviceResponse struct {
 
 func (x *RegisterPushDeviceResponse) Reset() {
 	*x = RegisterPushDeviceResponse{}
-	mi := &file_notification_proto_msgTypes[3]
+	mi := &file_notification_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -309,7 +427,7 @@ func (x *RegisterPushDeviceResponse) String() string {
 func (*RegisterPushDeviceResponse) ProtoMessage() {}
 
 func (x *RegisterPushDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[3]
+	mi := &file_notification_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -322,7 +440,7 @@ func (x *RegisterPushDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterPushDeviceResponse.ProtoReflect.Descriptor instead.
 func (*RegisterPushDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{3}
+	return file_notification_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *RegisterPushDeviceResponse) GetStatus() bool {
@@ -343,7 +461,7 @@ type UnregisterPushDeviceRequest struct {
 
 func (x *UnregisterPushDeviceRequest) Reset() {
 	*x = UnregisterPushDeviceRequest{}
-	mi := &file_notification_proto_msgTypes[4]
+	mi := &file_notification_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -355,7 +473,7 @@ func (x *UnregisterPushDeviceRequest) String() string {
 func (*UnregisterPushDeviceRequest) ProtoMessage() {}
 
 func (x *UnregisterPushDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[4]
+	mi := &file_notification_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -368,7 +486,7 @@ func (x *UnregisterPushDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnregisterPushDeviceRequest.ProtoReflect.Descriptor instead.
 func (*UnregisterPushDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{4}
+	return file_notification_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *UnregisterPushDeviceRequest) GetUserId() string {
@@ -401,7 +519,7 @@ type UnregisterPushDeviceResponse struct {
 
 func (x *UnregisterPushDeviceResponse) Reset() {
 	*x = UnregisterPushDeviceResponse{}
-	mi := &file_notification_proto_msgTypes[5]
+	mi := &file_notification_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -413,7 +531,7 @@ func (x *UnregisterPushDeviceResponse) String() string {
 func (*UnregisterPushDeviceResponse) ProtoMessage() {}
 
 func (x *UnregisterPushDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[5]
+	mi := &file_notification_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -426,7 +544,7 @@ func (x *UnregisterPushDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnregisterPushDeviceResponse.ProtoReflect.Descriptor instead.
 func (*UnregisterPushDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{5}
+	return file_notification_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UnregisterPushDeviceResponse) GetStatus() bool {
@@ -446,7 +564,7 @@ type UpdateNotificationPayloadRequest struct {
 
 func (x *UpdateNotificationPayloadRequest) Reset() {
 	*x = UpdateNotificationPayloadRequest{}
-	mi := &file_notification_proto_msgTypes[6]
+	mi := &file_notification_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -458,7 +576,7 @@ func (x *UpdateNotificationPayloadRequest) String() string {
 func (*UpdateNotificationPayloadRequest) ProtoMessage() {}
 
 func (x *UpdateNotificationPayloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[6]
+	mi := &file_notification_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -471,7 +589,7 @@ func (x *UpdateNotificationPayloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNotificationPayloadRequest.ProtoReflect.Descriptor instead.
 func (*UpdateNotificationPayloadRequest) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{6}
+	return file_notification_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UpdateNotificationPayloadRequest) GetNotificationId() string {
@@ -497,7 +615,7 @@ type UpdateNotificationPayloadResponse struct {
 
 func (x *UpdateNotificationPayloadResponse) Reset() {
 	*x = UpdateNotificationPayloadResponse{}
-	mi := &file_notification_proto_msgTypes[7]
+	mi := &file_notification_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -509,7 +627,7 @@ func (x *UpdateNotificationPayloadResponse) String() string {
 func (*UpdateNotificationPayloadResponse) ProtoMessage() {}
 
 func (x *UpdateNotificationPayloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[7]
+	mi := &file_notification_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -522,7 +640,7 @@ func (x *UpdateNotificationPayloadResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateNotificationPayloadResponse.ProtoReflect.Descriptor instead.
 func (*UpdateNotificationPayloadResponse) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{7}
+	return file_notification_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UpdateNotificationPayloadResponse) GetNotification() *Notification {
@@ -545,7 +663,7 @@ type SendNotificationRequest struct {
 
 func (x *SendNotificationRequest) Reset() {
 	*x = SendNotificationRequest{}
-	mi := &file_notification_proto_msgTypes[8]
+	mi := &file_notification_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -557,7 +675,7 @@ func (x *SendNotificationRequest) String() string {
 func (*SendNotificationRequest) ProtoMessage() {}
 
 func (x *SendNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[8]
+	mi := &file_notification_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -570,7 +688,7 @@ func (x *SendNotificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendNotificationRequest.ProtoReflect.Descriptor instead.
 func (*SendNotificationRequest) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{8}
+	return file_notification_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *SendNotificationRequest) GetSenderId() string {
@@ -617,7 +735,7 @@ type SendNotificationResponse struct {
 
 func (x *SendNotificationResponse) Reset() {
 	*x = SendNotificationResponse{}
-	mi := &file_notification_proto_msgTypes[9]
+	mi := &file_notification_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -629,7 +747,7 @@ func (x *SendNotificationResponse) String() string {
 func (*SendNotificationResponse) ProtoMessage() {}
 
 func (x *SendNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[9]
+	mi := &file_notification_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -642,7 +760,7 @@ func (x *SendNotificationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendNotificationResponse.ProtoReflect.Descriptor instead.
 func (*SendNotificationResponse) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{9}
+	return file_notification_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *SendNotificationResponse) GetNotification() *Notification {
@@ -661,7 +779,7 @@ type ReadNotificationRequest struct {
 
 func (x *ReadNotificationRequest) Reset() {
 	*x = ReadNotificationRequest{}
-	mi := &file_notification_proto_msgTypes[10]
+	mi := &file_notification_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -673,7 +791,7 @@ func (x *ReadNotificationRequest) String() string {
 func (*ReadNotificationRequest) ProtoMessage() {}
 
 func (x *ReadNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[10]
+	mi := &file_notification_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -686,7 +804,7 @@ func (x *ReadNotificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadNotificationRequest.ProtoReflect.Descriptor instead.
 func (*ReadNotificationRequest) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{10}
+	return file_notification_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ReadNotificationRequest) GetNotificationIds() []string {
@@ -705,7 +823,7 @@ type ReadNotificationResponse struct {
 
 func (x *ReadNotificationResponse) Reset() {
 	*x = ReadNotificationResponse{}
-	mi := &file_notification_proto_msgTypes[11]
+	mi := &file_notification_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -717,7 +835,7 @@ func (x *ReadNotificationResponse) String() string {
 func (*ReadNotificationResponse) ProtoMessage() {}
 
 func (x *ReadNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[11]
+	mi := &file_notification_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -730,7 +848,7 @@ func (x *ReadNotificationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadNotificationResponse.ProtoReflect.Descriptor instead.
 func (*ReadNotificationResponse) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{11}
+	return file_notification_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ReadNotificationResponse) GetStatus() bool {
@@ -753,7 +871,7 @@ type GetNotificationsRequest struct {
 
 func (x *GetNotificationsRequest) Reset() {
 	*x = GetNotificationsRequest{}
-	mi := &file_notification_proto_msgTypes[12]
+	mi := &file_notification_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -765,7 +883,7 @@ func (x *GetNotificationsRequest) String() string {
 func (*GetNotificationsRequest) ProtoMessage() {}
 
 func (x *GetNotificationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[12]
+	mi := &file_notification_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -778,7 +896,7 @@ func (x *GetNotificationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNotificationsRequest.ProtoReflect.Descriptor instead.
 func (*GetNotificationsRequest) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{12}
+	return file_notification_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetNotificationsRequest) GetIdentifier() isGetNotificationsRequest_Identifier {
@@ -831,7 +949,7 @@ type GetNotificationsResponse struct {
 
 func (x *GetNotificationsResponse) Reset() {
 	*x = GetNotificationsResponse{}
-	mi := &file_notification_proto_msgTypes[13]
+	mi := &file_notification_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -843,7 +961,7 @@ func (x *GetNotificationsResponse) String() string {
 func (*GetNotificationsResponse) ProtoMessage() {}
 
 func (x *GetNotificationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[13]
+	mi := &file_notification_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -856,7 +974,7 @@ func (x *GetNotificationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNotificationsResponse.ProtoReflect.Descriptor instead.
 func (*GetNotificationsResponse) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{13}
+	return file_notification_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetNotificationsResponse) GetNotifications() []*Notification {
@@ -881,7 +999,7 @@ type Notification struct {
 
 func (x *Notification) Reset() {
 	*x = Notification{}
-	mi := &file_notification_proto_msgTypes[14]
+	mi := &file_notification_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -893,7 +1011,7 @@ func (x *Notification) String() string {
 func (*Notification) ProtoMessage() {}
 
 func (x *Notification) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[14]
+	mi := &file_notification_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -906,7 +1024,7 @@ func (x *Notification) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Notification.ProtoReflect.Descriptor instead.
 func (*Notification) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{14}
+	return file_notification_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Notification) GetId() string {
@@ -968,7 +1086,7 @@ type ExpireInvitationNotificationsRequest struct {
 
 func (x *ExpireInvitationNotificationsRequest) Reset() {
 	*x = ExpireInvitationNotificationsRequest{}
-	mi := &file_notification_proto_msgTypes[15]
+	mi := &file_notification_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -980,7 +1098,7 @@ func (x *ExpireInvitationNotificationsRequest) String() string {
 func (*ExpireInvitationNotificationsRequest) ProtoMessage() {}
 
 func (x *ExpireInvitationNotificationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[15]
+	mi := &file_notification_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -993,7 +1111,7 @@ func (x *ExpireInvitationNotificationsRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ExpireInvitationNotificationsRequest.ProtoReflect.Descriptor instead.
 func (*ExpireInvitationNotificationsRequest) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{15}
+	return file_notification_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ExpireInvitationNotificationsRequest) GetNotifications() []*UpdateNotificationPayloadRequest {
@@ -1012,7 +1130,7 @@ type ExpireInvitationNotificationsResponse struct {
 
 func (x *ExpireInvitationNotificationsResponse) Reset() {
 	*x = ExpireInvitationNotificationsResponse{}
-	mi := &file_notification_proto_msgTypes[16]
+	mi := &file_notification_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1024,7 +1142,7 @@ func (x *ExpireInvitationNotificationsResponse) String() string {
 func (*ExpireInvitationNotificationsResponse) ProtoMessage() {}
 
 func (x *ExpireInvitationNotificationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_notification_proto_msgTypes[16]
+	mi := &file_notification_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1037,7 +1155,7 @@ func (x *ExpireInvitationNotificationsResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ExpireInvitationNotificationsResponse.ProtoReflect.Descriptor instead.
 func (*ExpireInvitationNotificationsResponse) Descriptor() ([]byte, []int) {
-	return file_notification_proto_rawDescGZIP(), []int{16}
+	return file_notification_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ExpireInvitationNotificationsResponse) GetStatus() bool {
@@ -1051,21 +1169,26 @@ var File_notification_proto protoreflect.FileDescriptor
 
 const file_notification_proto_rawDesc = "" +
 	"\n" +
-	"\x12notification.proto\x12\x0fnotification.v1\"\x88\x02\n" +
-	"\x19EnqueueMessagePushRequest\x12\x1d\n" +
+	"\x12notification.proto\x12\x0fnotification.v1\"\xca\x01\n" +
+	"\x12EnqueuePushRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
+	"\x04body\x18\x03 \x01(\tR\x04body\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\x04 \x01(\tR\tcreatedAt\x12-\n" +
+	"\x04data\x18\x05 \x01(\v2\x19.notification.v1.PushDataR\x04data\x12,\n" +
+	"\x12recipient_user_ids\x18\x06 \x03(\tR\x10recipientUserIds\"S\n" +
+	"\bPushData\x12<\n" +
+	"\amessage\x18\x01 \x01(\v2 .notification.v1.MessagePushDataH\x00R\amessageB\t\n" +
+	"\apayload\"\x87\x01\n" +
+	"\x0fMessagePushData\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x19\n" +
 	"\bguild_id\x18\x02 \x01(\tR\aguildId\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\x03 \x01(\tR\tchannelId\x12\x1b\n" +
-	"\tsender_id\x18\x04 \x01(\tR\bsenderId\x12\x1f\n" +
-	"\vsender_name\x18\x05 \x01(\tR\n" +
-	"senderName\x12!\n" +
-	"\fchannel_name\x18\x06 \x01(\tR\vchannelName\x12\x12\n" +
-	"\x04body\x18\a \x01(\tR\x04body\x12\x1d\n" +
-	"\n" +
-	"created_at\x18\b \x01(\tR\tcreatedAt\"4\n" +
-	"\x1aEnqueueMessagePushResponse\x12\x16\n" +
+	"\tsender_id\x18\x04 \x01(\tR\bsenderId\"-\n" +
+	"\x13EnqueuePushResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"\x83\x01\n" +
 	"\x19RegisterPushDeviceRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
@@ -1125,9 +1248,9 @@ const file_notification_proto_rawDesc = "" +
 	"\x12GUILD_MEMBER_LEAVE\x10\x01\x12\x17\n" +
 	"\x13NEW_INVITE_TO_GUILD\x10\x02\x12\x17\n" +
 	"\x13UPDATE_NOTIFICATION\x10\x03\x12\x15\n" +
-	"\x11NEW_GUILD_MESSAGE\x10\x042\xb9\a\n" +
-	"\x13NotificationService\x12m\n" +
-	"\x12EnqueueMessagePush\x12*.notification.v1.EnqueueMessagePushRequest\x1a+.notification.v1.EnqueueMessagePushResponse\x12m\n" +
+	"\x11NEW_GUILD_MESSAGE\x10\x042\xa4\a\n" +
+	"\x13NotificationService\x12X\n" +
+	"\vEnqueuePush\x12#.notification.v1.EnqueuePushRequest\x1a$.notification.v1.EnqueuePushResponse\x12m\n" +
 	"\x12RegisterPushDevice\x12*.notification.v1.RegisterPushDeviceRequest\x1a+.notification.v1.RegisterPushDeviceResponse\x12s\n" +
 	"\x14UnregisterPushDevice\x12,.notification.v1.UnregisterPushDeviceRequest\x1a-.notification.v1.UnregisterPushDeviceResponse\x12g\n" +
 	"\x10SendNotification\x12(.notification.v1.SendNotificationRequest\x1a).notification.v1.SendNotificationResponse\x12g\n" +
@@ -1149,55 +1272,59 @@ func file_notification_proto_rawDescGZIP() []byte {
 }
 
 var file_notification_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_notification_proto_goTypes = []any{
 	(NotificationType)(0),                         // 0: notification.v1.NotificationType
-	(*EnqueueMessagePushRequest)(nil),             // 1: notification.v1.EnqueueMessagePushRequest
-	(*EnqueueMessagePushResponse)(nil),            // 2: notification.v1.EnqueueMessagePushResponse
-	(*RegisterPushDeviceRequest)(nil),             // 3: notification.v1.RegisterPushDeviceRequest
-	(*RegisterPushDeviceResponse)(nil),            // 4: notification.v1.RegisterPushDeviceResponse
-	(*UnregisterPushDeviceRequest)(nil),           // 5: notification.v1.UnregisterPushDeviceRequest
-	(*UnregisterPushDeviceResponse)(nil),          // 6: notification.v1.UnregisterPushDeviceResponse
-	(*UpdateNotificationPayloadRequest)(nil),      // 7: notification.v1.UpdateNotificationPayloadRequest
-	(*UpdateNotificationPayloadResponse)(nil),     // 8: notification.v1.UpdateNotificationPayloadResponse
-	(*SendNotificationRequest)(nil),               // 9: notification.v1.SendNotificationRequest
-	(*SendNotificationResponse)(nil),              // 10: notification.v1.SendNotificationResponse
-	(*ReadNotificationRequest)(nil),               // 11: notification.v1.ReadNotificationRequest
-	(*ReadNotificationResponse)(nil),              // 12: notification.v1.ReadNotificationResponse
-	(*GetNotificationsRequest)(nil),               // 13: notification.v1.GetNotificationsRequest
-	(*GetNotificationsResponse)(nil),              // 14: notification.v1.GetNotificationsResponse
-	(*Notification)(nil),                          // 15: notification.v1.Notification
-	(*ExpireInvitationNotificationsRequest)(nil),  // 16: notification.v1.ExpireInvitationNotificationsRequest
-	(*ExpireInvitationNotificationsResponse)(nil), // 17: notification.v1.ExpireInvitationNotificationsResponse
+	(*EnqueuePushRequest)(nil),                    // 1: notification.v1.EnqueuePushRequest
+	(*PushData)(nil),                              // 2: notification.v1.PushData
+	(*MessagePushData)(nil),                       // 3: notification.v1.MessagePushData
+	(*EnqueuePushResponse)(nil),                   // 4: notification.v1.EnqueuePushResponse
+	(*RegisterPushDeviceRequest)(nil),             // 5: notification.v1.RegisterPushDeviceRequest
+	(*RegisterPushDeviceResponse)(nil),            // 6: notification.v1.RegisterPushDeviceResponse
+	(*UnregisterPushDeviceRequest)(nil),           // 7: notification.v1.UnregisterPushDeviceRequest
+	(*UnregisterPushDeviceResponse)(nil),          // 8: notification.v1.UnregisterPushDeviceResponse
+	(*UpdateNotificationPayloadRequest)(nil),      // 9: notification.v1.UpdateNotificationPayloadRequest
+	(*UpdateNotificationPayloadResponse)(nil),     // 10: notification.v1.UpdateNotificationPayloadResponse
+	(*SendNotificationRequest)(nil),               // 11: notification.v1.SendNotificationRequest
+	(*SendNotificationResponse)(nil),              // 12: notification.v1.SendNotificationResponse
+	(*ReadNotificationRequest)(nil),               // 13: notification.v1.ReadNotificationRequest
+	(*ReadNotificationResponse)(nil),              // 14: notification.v1.ReadNotificationResponse
+	(*GetNotificationsRequest)(nil),               // 15: notification.v1.GetNotificationsRequest
+	(*GetNotificationsResponse)(nil),              // 16: notification.v1.GetNotificationsResponse
+	(*Notification)(nil),                          // 17: notification.v1.Notification
+	(*ExpireInvitationNotificationsRequest)(nil),  // 18: notification.v1.ExpireInvitationNotificationsRequest
+	(*ExpireInvitationNotificationsResponse)(nil), // 19: notification.v1.ExpireInvitationNotificationsResponse
 }
 var file_notification_proto_depIdxs = []int32{
-	15, // 0: notification.v1.UpdateNotificationPayloadResponse.notification:type_name -> notification.v1.Notification
-	0,  // 1: notification.v1.SendNotificationRequest.notification_type:type_name -> notification.v1.NotificationType
-	15, // 2: notification.v1.SendNotificationResponse.notification:type_name -> notification.v1.Notification
-	15, // 3: notification.v1.GetNotificationsResponse.notifications:type_name -> notification.v1.Notification
-	0,  // 4: notification.v1.Notification.notification_type:type_name -> notification.v1.NotificationType
-	7,  // 5: notification.v1.ExpireInvitationNotificationsRequest.notifications:type_name -> notification.v1.UpdateNotificationPayloadRequest
-	1,  // 6: notification.v1.NotificationService.EnqueueMessagePush:input_type -> notification.v1.EnqueueMessagePushRequest
-	3,  // 7: notification.v1.NotificationService.RegisterPushDevice:input_type -> notification.v1.RegisterPushDeviceRequest
-	5,  // 8: notification.v1.NotificationService.UnregisterPushDevice:input_type -> notification.v1.UnregisterPushDeviceRequest
-	9,  // 9: notification.v1.NotificationService.SendNotification:input_type -> notification.v1.SendNotificationRequest
-	11, // 10: notification.v1.NotificationService.ReadNotification:input_type -> notification.v1.ReadNotificationRequest
-	13, // 11: notification.v1.NotificationService.GetNotifications:input_type -> notification.v1.GetNotificationsRequest
-	7,  // 12: notification.v1.NotificationService.UpdateNotificationPayload:input_type -> notification.v1.UpdateNotificationPayloadRequest
-	16, // 13: notification.v1.NotificationService.ExpireInvitationNotifications:input_type -> notification.v1.ExpireInvitationNotificationsRequest
-	2,  // 14: notification.v1.NotificationService.EnqueueMessagePush:output_type -> notification.v1.EnqueueMessagePushResponse
-	4,  // 15: notification.v1.NotificationService.RegisterPushDevice:output_type -> notification.v1.RegisterPushDeviceResponse
-	6,  // 16: notification.v1.NotificationService.UnregisterPushDevice:output_type -> notification.v1.UnregisterPushDeviceResponse
-	10, // 17: notification.v1.NotificationService.SendNotification:output_type -> notification.v1.SendNotificationResponse
-	12, // 18: notification.v1.NotificationService.ReadNotification:output_type -> notification.v1.ReadNotificationResponse
-	14, // 19: notification.v1.NotificationService.GetNotifications:output_type -> notification.v1.GetNotificationsResponse
-	8,  // 20: notification.v1.NotificationService.UpdateNotificationPayload:output_type -> notification.v1.UpdateNotificationPayloadResponse
-	17, // 21: notification.v1.NotificationService.ExpireInvitationNotifications:output_type -> notification.v1.ExpireInvitationNotificationsResponse
-	14, // [14:22] is the sub-list for method output_type
-	6,  // [6:14] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	2,  // 0: notification.v1.EnqueuePushRequest.data:type_name -> notification.v1.PushData
+	3,  // 1: notification.v1.PushData.message:type_name -> notification.v1.MessagePushData
+	17, // 2: notification.v1.UpdateNotificationPayloadResponse.notification:type_name -> notification.v1.Notification
+	0,  // 3: notification.v1.SendNotificationRequest.notification_type:type_name -> notification.v1.NotificationType
+	17, // 4: notification.v1.SendNotificationResponse.notification:type_name -> notification.v1.Notification
+	17, // 5: notification.v1.GetNotificationsResponse.notifications:type_name -> notification.v1.Notification
+	0,  // 6: notification.v1.Notification.notification_type:type_name -> notification.v1.NotificationType
+	9,  // 7: notification.v1.ExpireInvitationNotificationsRequest.notifications:type_name -> notification.v1.UpdateNotificationPayloadRequest
+	1,  // 8: notification.v1.NotificationService.EnqueuePush:input_type -> notification.v1.EnqueuePushRequest
+	5,  // 9: notification.v1.NotificationService.RegisterPushDevice:input_type -> notification.v1.RegisterPushDeviceRequest
+	7,  // 10: notification.v1.NotificationService.UnregisterPushDevice:input_type -> notification.v1.UnregisterPushDeviceRequest
+	11, // 11: notification.v1.NotificationService.SendNotification:input_type -> notification.v1.SendNotificationRequest
+	13, // 12: notification.v1.NotificationService.ReadNotification:input_type -> notification.v1.ReadNotificationRequest
+	15, // 13: notification.v1.NotificationService.GetNotifications:input_type -> notification.v1.GetNotificationsRequest
+	9,  // 14: notification.v1.NotificationService.UpdateNotificationPayload:input_type -> notification.v1.UpdateNotificationPayloadRequest
+	18, // 15: notification.v1.NotificationService.ExpireInvitationNotifications:input_type -> notification.v1.ExpireInvitationNotificationsRequest
+	4,  // 16: notification.v1.NotificationService.EnqueuePush:output_type -> notification.v1.EnqueuePushResponse
+	6,  // 17: notification.v1.NotificationService.RegisterPushDevice:output_type -> notification.v1.RegisterPushDeviceResponse
+	8,  // 18: notification.v1.NotificationService.UnregisterPushDevice:output_type -> notification.v1.UnregisterPushDeviceResponse
+	12, // 19: notification.v1.NotificationService.SendNotification:output_type -> notification.v1.SendNotificationResponse
+	14, // 20: notification.v1.NotificationService.ReadNotification:output_type -> notification.v1.ReadNotificationResponse
+	16, // 21: notification.v1.NotificationService.GetNotifications:output_type -> notification.v1.GetNotificationsResponse
+	10, // 22: notification.v1.NotificationService.UpdateNotificationPayload:output_type -> notification.v1.UpdateNotificationPayloadResponse
+	19, // 23: notification.v1.NotificationService.ExpireInvitationNotifications:output_type -> notification.v1.ExpireInvitationNotificationsResponse
+	16, // [16:24] is the sub-list for method output_type
+	8,  // [8:16] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_notification_proto_init() }
@@ -1205,7 +1332,10 @@ func file_notification_proto_init() {
 	if File_notification_proto != nil {
 		return
 	}
-	file_notification_proto_msgTypes[12].OneofWrappers = []any{
+	file_notification_proto_msgTypes[1].OneofWrappers = []any{
+		(*PushData_Message)(nil),
+	}
+	file_notification_proto_msgTypes[14].OneofWrappers = []any{
 		(*GetNotificationsRequest_SenderId)(nil),
 		(*GetNotificationsRequest_ReceiverId)(nil),
 	}
@@ -1215,7 +1345,7 @@ func file_notification_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_notification_proto_rawDesc), len(file_notification_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   17,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

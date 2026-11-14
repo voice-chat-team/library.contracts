@@ -5,7 +5,7 @@ package notification.v1;
 option go_package = "github.com/voice-chat-team/contracts/gen/go/notification/v1;notification_v1";
 
 service NotificationService {
-  rpc EnqueueMessagePush(EnqueueMessagePushRequest) returns (EnqueueMessagePushResponse);
+  rpc EnqueuePush(EnqueuePushRequest) returns (EnqueuePushResponse);
   rpc RegisterPushDevice(RegisterPushDeviceRequest) returns (RegisterPushDeviceResponse);
   rpc UnregisterPushDevice(UnregisterPushDeviceRequest) returns (UnregisterPushDeviceResponse);
   rpc SendNotification(SendNotificationRequest) returns (SendNotificationResponse);
@@ -16,18 +16,29 @@ service NotificationService {
   rpc ExpireInvitationNotifications(ExpireInvitationNotificationsRequest) returns (ExpireInvitationNotificationsResponse);
 }
 
-message EnqueueMessagePushRequest {
+message EnqueuePushRequest {
+  string id = 1;
+  string title = 2;
+  string body = 3;
+  string created_at = 4;
+  PushData data = 5;
+  repeated string recipient_user_ids = 6; // ID пользоватлей, для которых надо отправить уведомление
+}
+
+message PushData {
+  oneof payload {
+    MessagePushData message = 1;
+  }
+}
+
+message MessagePushData {
   string message_id = 1;
   string guild_id = 2;
   string channel_id = 3;
   string sender_id = 4;
-  string sender_name = 5;
-  string channel_name = 6;
-  string body = 7;
-  string created_at = 8; // ISO 8601, original message creation time
 }
 
-message EnqueueMessagePushResponse {
+message EnqueuePushResponse {
   bool status = 1;
 }
 
