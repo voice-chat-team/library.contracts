@@ -7,9 +7,11 @@
 package user_v1
 
 import (
+	v11 "github.com/voice-chat-team/contracts/gen/go/beta/v1"
 	v1 "github.com/voice-chat-team/contracts/gen/go/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -311,6 +313,7 @@ type CreateUserRequest struct {
 	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
 	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
 	PasswordHash  string                 `protobuf:"bytes,3,opt,name=password_hash,json=passwordHash,proto3" json:"password_hash,omitempty"`
+	InviteCode    *string                `protobuf:"bytes,4,opt,name=invite_code,json=inviteCode,proto3,oneof" json:"invite_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -362,6 +365,13 @@ func (x *CreateUserRequest) GetEmail() string {
 func (x *CreateUserRequest) GetPasswordHash() string {
 	if x != nil {
 		return x.PasswordHash
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetInviteCode() string {
+	if x != nil && x.InviteCode != nil {
+		return *x.InviteCode
 	}
 	return ""
 }
@@ -503,7 +513,8 @@ var File_user_proto protoreflect.FileDescriptor
 const file_user_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"user.proto\x12\auser.v1\x1a\fcommon.proto\"5\n" +
+	"user.proto\x12\auser.v1\x1a\n" +
+	"beta.proto\x1a\fcommon.proto\x1a\x1bgoogle/protobuf/empty.proto\"5\n" +
 	"\x18GetRangeUsersByIdRequest\x12\x19\n" +
 	"\busers_id\x18\x01 \x03(\tR\ausersId\"I\n" +
 	"\x19GetRangeUsersByIdResponse\x12,\n" +
@@ -519,23 +530,28 @@ const file_user_proto_rawDesc = "" +
 	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x12\x1c\n" +
 	"\busername\x18\x03 \x01(\tH\x00R\busernameB\f\n" +
 	"\n" +
-	"identifier\"j\n" +
+	"identifier\"\xa0\x01\n" +
 	"\x11CreateUserRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12#\n" +
-	"\rpassword_hash\x18\x03 \x01(\tR\fpasswordHash\"=\n" +
+	"\rpassword_hash\x18\x03 \x01(\tR\fpasswordHash\x12$\n" +
+	"\vinvite_code\x18\x04 \x01(\tH\x00R\n" +
+	"inviteCode\x88\x01\x01B\x0e\n" +
+	"\f_invite_code\"=\n" +
 	"\x0fGetUserResponse\x12*\n" +
 	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user\"H\n" +
 	"\x16GetUserForAuthResponse\x12.\n" +
 	"\x04user\x18\x01 \x01(\v2\x1a.common.v1.AuthUserProfileR\x04user\"@\n" +
 	"\x12CreateUserResponse\x12*\n" +
-	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user2\xc1\x02\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user2\xe2\x03\n" +
 	"\vUserService\x12<\n" +
 	"\aGetUser\x12\x17.user.v1.GetUserRequest\x1a\x18.user.v1.GetUserResponse\x12Q\n" +
 	"\x0eGetUserForAuth\x12\x1e.user.v1.GetUserForAuthRequest\x1a\x1f.user.v1.GetUserForAuthResponse\x12E\n" +
 	"\n" +
 	"CreateUser\x12\x1a.user.v1.CreateUserRequest\x1a\x1b.user.v1.CreateUserResponse\x12Z\n" +
-	"\x11GetRangeUsersById\x12!.user.v1.GetRangeUsersByIdRequest\x1a\".user.v1.GetRangeUsersByIdResponseB=Z;github.com/voice-chat-team/contracts/gen/go/user/v1;user_v1b\x06proto3"
+	"\x11GetRangeUsersById\x12!.user.v1.GetRangeUsersByIdRequest\x1a\".user.v1.GetRangeUsersByIdResponse\x12V\n" +
+	"\x15SubmitBetaApplication\x12%.user.v1.SubmitBetaApplicationRequest\x1a\x16.google.protobuf.Empty\x12G\n" +
+	"\rGetBetaStatus\x12\x16.google.protobuf.Empty\x1a\x1e.user.v1.GetBetaStatusResponseB=Z;github.com/voice-chat-team/contracts/gen/go/user/v1;user_v1b\x06proto3"
 
 var (
 	file_user_proto_rawDescOnce sync.Once
@@ -551,35 +567,42 @@ func file_user_proto_rawDescGZIP() []byte {
 
 var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_user_proto_goTypes = []any{
-	(*GetRangeUsersByIdRequest)(nil),  // 0: user.v1.GetRangeUsersByIdRequest
-	(*GetRangeUsersByIdResponse)(nil), // 1: user.v1.GetRangeUsersByIdResponse
-	(*GetUserRequest)(nil),            // 2: user.v1.GetUserRequest
-	(*GetUserForAuthRequest)(nil),     // 3: user.v1.GetUserForAuthRequest
-	(*CreateUserRequest)(nil),         // 4: user.v1.CreateUserRequest
-	(*GetUserResponse)(nil),           // 5: user.v1.GetUserResponse
-	(*GetUserForAuthResponse)(nil),    // 6: user.v1.GetUserForAuthResponse
-	(*CreateUserResponse)(nil),        // 7: user.v1.CreateUserResponse
-	(*v1.UserProfile)(nil),            // 8: common.v1.UserProfile
-	(*v1.AuthUserProfile)(nil),        // 9: common.v1.AuthUserProfile
+	(*GetRangeUsersByIdRequest)(nil),         // 0: user.v1.GetRangeUsersByIdRequest
+	(*GetRangeUsersByIdResponse)(nil),        // 1: user.v1.GetRangeUsersByIdResponse
+	(*GetUserRequest)(nil),                   // 2: user.v1.GetUserRequest
+	(*GetUserForAuthRequest)(nil),            // 3: user.v1.GetUserForAuthRequest
+	(*CreateUserRequest)(nil),                // 4: user.v1.CreateUserRequest
+	(*GetUserResponse)(nil),                  // 5: user.v1.GetUserResponse
+	(*GetUserForAuthResponse)(nil),           // 6: user.v1.GetUserForAuthResponse
+	(*CreateUserResponse)(nil),               // 7: user.v1.CreateUserResponse
+	(*v1.UserProfile)(nil),                   // 8: common.v1.UserProfile
+	(*v1.AuthUserProfile)(nil),               // 9: common.v1.AuthUserProfile
+	(*v11.SubmitBetaApplicationRequest)(nil), // 10: user.v1.SubmitBetaApplicationRequest
+	(*emptypb.Empty)(nil),                    // 11: google.protobuf.Empty
+	(*v11.GetBetaStatusResponse)(nil),        // 12: user.v1.GetBetaStatusResponse
 }
 var file_user_proto_depIdxs = []int32{
-	8, // 0: user.v1.GetRangeUsersByIdResponse.users:type_name -> common.v1.UserProfile
-	8, // 1: user.v1.GetUserResponse.user:type_name -> common.v1.UserProfile
-	9, // 2: user.v1.GetUserForAuthResponse.user:type_name -> common.v1.AuthUserProfile
-	8, // 3: user.v1.CreateUserResponse.user:type_name -> common.v1.UserProfile
-	2, // 4: user.v1.UserService.GetUser:input_type -> user.v1.GetUserRequest
-	3, // 5: user.v1.UserService.GetUserForAuth:input_type -> user.v1.GetUserForAuthRequest
-	4, // 6: user.v1.UserService.CreateUser:input_type -> user.v1.CreateUserRequest
-	0, // 7: user.v1.UserService.GetRangeUsersById:input_type -> user.v1.GetRangeUsersByIdRequest
-	5, // 8: user.v1.UserService.GetUser:output_type -> user.v1.GetUserResponse
-	6, // 9: user.v1.UserService.GetUserForAuth:output_type -> user.v1.GetUserForAuthResponse
-	7, // 10: user.v1.UserService.CreateUser:output_type -> user.v1.CreateUserResponse
-	1, // 11: user.v1.UserService.GetRangeUsersById:output_type -> user.v1.GetRangeUsersByIdResponse
-	8, // [8:12] is the sub-list for method output_type
-	4, // [4:8] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	8,  // 0: user.v1.GetRangeUsersByIdResponse.users:type_name -> common.v1.UserProfile
+	8,  // 1: user.v1.GetUserResponse.user:type_name -> common.v1.UserProfile
+	9,  // 2: user.v1.GetUserForAuthResponse.user:type_name -> common.v1.AuthUserProfile
+	8,  // 3: user.v1.CreateUserResponse.user:type_name -> common.v1.UserProfile
+	2,  // 4: user.v1.UserService.GetUser:input_type -> user.v1.GetUserRequest
+	3,  // 5: user.v1.UserService.GetUserForAuth:input_type -> user.v1.GetUserForAuthRequest
+	4,  // 6: user.v1.UserService.CreateUser:input_type -> user.v1.CreateUserRequest
+	0,  // 7: user.v1.UserService.GetRangeUsersById:input_type -> user.v1.GetRangeUsersByIdRequest
+	10, // 8: user.v1.UserService.SubmitBetaApplication:input_type -> user.v1.SubmitBetaApplicationRequest
+	11, // 9: user.v1.UserService.GetBetaStatus:input_type -> google.protobuf.Empty
+	5,  // 10: user.v1.UserService.GetUser:output_type -> user.v1.GetUserResponse
+	6,  // 11: user.v1.UserService.GetUserForAuth:output_type -> user.v1.GetUserForAuthResponse
+	7,  // 12: user.v1.UserService.CreateUser:output_type -> user.v1.CreateUserResponse
+	1,  // 13: user.v1.UserService.GetRangeUsersById:output_type -> user.v1.GetRangeUsersByIdResponse
+	11, // 14: user.v1.UserService.SubmitBetaApplication:output_type -> google.protobuf.Empty
+	12, // 15: user.v1.UserService.GetBetaStatus:output_type -> user.v1.GetBetaStatusResponse
+	10, // [10:16] is the sub-list for method output_type
+	4,  // [4:10] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_user_proto_init() }
@@ -597,6 +620,7 @@ func file_user_proto_init() {
 		(*GetUserForAuthRequest_Email)(nil),
 		(*GetUserForAuthRequest_Username)(nil),
 	}
+	file_user_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

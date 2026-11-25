@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package user.v1;
+
+option go_package = "github.com/voice-chat-team/contracts/gen/go/beta/v1;beta_v1";
+
+message SubmitBetaApplicationRequest {
+  string name = 1;
+  string email = 2;
+  optional string telegram = 3;
+  repeated string platforms = 4;
+  bool consent = 5;
+}
+
+message GetBetaStatusResponse {
+  bool accepting_applications = 1;
+  uint32 application_count = 2;
+}

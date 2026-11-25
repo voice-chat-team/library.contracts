@@ -35,6 +35,7 @@ message RegistrationRequest {
   string username = 1;
   string email = 2;
   string password = 3;
+  optional string invite_code = 4;
 }
 
 message RegistrationResponse {

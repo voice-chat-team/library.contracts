@@ -7,7 +7,9 @@
 /* eslint-disable */
 import { GrpcMethod, GrpcStreamMethod } from "@nestjs/microservices";
 import { Observable } from "rxjs";
+import { GetBetaStatusResponse, SubmitBetaApplicationRequest } from "./beta";
 import { AuthUserProfile, UserProfile } from "./common";
+import { Empty } from "./google/protobuf/empty";
 
 export const protobufPackage = "user.v1";
 
@@ -37,6 +39,7 @@ export interface CreateUserRequest {
   username: string;
   email: string;
   passwordHash: string;
+  inviteCode?: string | undefined;
 }
 
 export interface GetUserResponse {
@@ -61,6 +64,10 @@ export interface UserServiceClient {
   createUser(request: CreateUserRequest): Observable<CreateUserResponse>;
 
   getRangeUsersById(request: GetRangeUsersByIdRequest): Observable<GetRangeUsersByIdResponse>;
+
+  submitBetaApplication(request: SubmitBetaApplicationRequest): Observable<Empty>;
+
+  getBetaStatus(request: Empty): Observable<GetBetaStatusResponse>;
 }
 
 export interface UserServiceController {
@@ -77,11 +84,24 @@ export interface UserServiceController {
   getRangeUsersById(
     request: GetRangeUsersByIdRequest,
   ): Promise<GetRangeUsersByIdResponse> | Observable<GetRangeUsersByIdResponse> | GetRangeUsersByIdResponse;
+
+  submitBetaApplication(request: SubmitBetaApplicationRequest): void | Promise<void>;
+
+  getBetaStatus(
+    request: Empty,
+  ): Promise<GetBetaStatusResponse> | Observable<GetBetaStatusResponse> | GetBetaStatusResponse;
 }
 
 export function UserServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = ["getUser", "getUserForAuth", "createUser", "getRangeUsersById"];
+    const grpcMethods: string[] = [
+      "getUser",
+      "getUserForAuth",
+      "createUser",
+      "getRangeUsersById",
+      "submitBetaApplication",
+      "getBetaStatus",
+    ];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
       GrpcMethod("UserService", method)(constructor.prototype[method], method, descriptor);

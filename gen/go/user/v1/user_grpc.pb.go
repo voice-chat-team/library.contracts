@@ -8,9 +8,11 @@ package user_v1
 
 import (
 	context "context"
+	v1 "github.com/voice-chat-team/contracts/gen/go/beta/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,10 +21,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_GetUser_FullMethodName           = "/user.v1.UserService/GetUser"
-	UserService_GetUserForAuth_FullMethodName    = "/user.v1.UserService/GetUserForAuth"
-	UserService_CreateUser_FullMethodName        = "/user.v1.UserService/CreateUser"
-	UserService_GetRangeUsersById_FullMethodName = "/user.v1.UserService/GetRangeUsersById"
+	UserService_GetUser_FullMethodName               = "/user.v1.UserService/GetUser"
+	UserService_GetUserForAuth_FullMethodName        = "/user.v1.UserService/GetUserForAuth"
+	UserService_CreateUser_FullMethodName            = "/user.v1.UserService/CreateUser"
+	UserService_GetRangeUsersById_FullMethodName     = "/user.v1.UserService/GetRangeUsersById"
+	UserService_SubmitBetaApplication_FullMethodName = "/user.v1.UserService/SubmitBetaApplication"
+	UserService_GetBetaStatus_FullMethodName         = "/user.v1.UserService/GetBetaStatus"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -33,6 +37,8 @@ type UserServiceClient interface {
 	GetUserForAuth(ctx context.Context, in *GetUserForAuthRequest, opts ...grpc.CallOption) (*GetUserForAuthResponse, error)
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error)
 	GetRangeUsersById(ctx context.Context, in *GetRangeUsersByIdRequest, opts ...grpc.CallOption) (*GetRangeUsersByIdResponse, error)
+	SubmitBetaApplication(ctx context.Context, in *v1.SubmitBetaApplicationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	GetBetaStatus(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.GetBetaStatusResponse, error)
 }
 
 type userServiceClient struct {
@@ -83,6 +89,26 @@ func (c *userServiceClient) GetRangeUsersById(ctx context.Context, in *GetRangeU
 	return out, nil
 }
 
+func (c *userServiceClient) SubmitBetaApplication(ctx context.Context, in *v1.SubmitBetaApplicationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, UserService_SubmitBetaApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetBetaStatus(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.GetBetaStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetBetaStatusResponse)
+	err := c.cc.Invoke(ctx, UserService_GetBetaStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -91,6 +117,8 @@ type UserServiceServer interface {
 	GetUserForAuth(context.Context, *GetUserForAuthRequest) (*GetUserForAuthResponse, error)
 	CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error)
 	GetRangeUsersById(context.Context, *GetRangeUsersByIdRequest) (*GetRangeUsersByIdResponse, error)
+	SubmitBetaApplication(context.Context, *v1.SubmitBetaApplicationRequest) (*emptypb.Empty, error)
+	GetBetaStatus(context.Context, *emptypb.Empty) (*v1.GetBetaStatusResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -112,6 +140,12 @@ func (UnimplementedUserServiceServer) CreateUser(context.Context, *CreateUserReq
 }
 func (UnimplementedUserServiceServer) GetRangeUsersById(context.Context, *GetRangeUsersByIdRequest) (*GetRangeUsersByIdResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRangeUsersById not implemented")
+}
+func (UnimplementedUserServiceServer) SubmitBetaApplication(context.Context, *v1.SubmitBetaApplicationRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitBetaApplication not implemented")
+}
+func (UnimplementedUserServiceServer) GetBetaStatus(context.Context, *emptypb.Empty) (*v1.GetBetaStatusResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetBetaStatus not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -206,6 +240,42 @@ func _UserService_GetRangeUsersById_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_SubmitBetaApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitBetaApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).SubmitBetaApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_SubmitBetaApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).SubmitBetaApplication(ctx, req.(*v1.SubmitBetaApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetBetaStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetBetaStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetBetaStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetBetaStatus(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -228,6 +298,14 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRangeUsersById",
 			Handler:    _UserService_GetRangeUsersById_Handler,
+		},
+		{
+			MethodName: "SubmitBetaApplication",
+			Handler:    _UserService_SubmitBetaApplication_Handler,
+		},
+		{
+			MethodName: "GetBetaStatus",
+			Handler:    _UserService_GetBetaStatus_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
