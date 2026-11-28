@@ -1,7 +1,11 @@
 {
   "name": "@voice-chat/contracts",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "api-contracts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voice-chat-team/contracts.git"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "publishConfig": {

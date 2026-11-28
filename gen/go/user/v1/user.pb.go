@@ -210,172 +210,6 @@ func (*GetUserRequest_Email) isGetUserRequest_Identifier() {}
 
 func (*GetUserRequest_Username) isGetUserRequest_Identifier() {}
 
-type GetUserForAuthRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Identifier:
-	//
-	//	*GetUserForAuthRequest_UserId
-	//	*GetUserForAuthRequest_Email
-	//	*GetUserForAuthRequest_Username
-	Identifier    isGetUserForAuthRequest_Identifier `protobuf_oneof:"identifier"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetUserForAuthRequest) Reset() {
-	*x = GetUserForAuthRequest{}
-	mi := &file_user_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetUserForAuthRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetUserForAuthRequest) ProtoMessage() {}
-
-func (x *GetUserForAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetUserForAuthRequest.ProtoReflect.Descriptor instead.
-func (*GetUserForAuthRequest) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetUserForAuthRequest) GetIdentifier() isGetUserForAuthRequest_Identifier {
-	if x != nil {
-		return x.Identifier
-	}
-	return nil
-}
-
-func (x *GetUserForAuthRequest) GetUserId() string {
-	if x != nil {
-		if x, ok := x.Identifier.(*GetUserForAuthRequest_UserId); ok {
-			return x.UserId
-		}
-	}
-	return ""
-}
-
-func (x *GetUserForAuthRequest) GetEmail() string {
-	if x != nil {
-		if x, ok := x.Identifier.(*GetUserForAuthRequest_Email); ok {
-			return x.Email
-		}
-	}
-	return ""
-}
-
-func (x *GetUserForAuthRequest) GetUsername() string {
-	if x != nil {
-		if x, ok := x.Identifier.(*GetUserForAuthRequest_Username); ok {
-			return x.Username
-		}
-	}
-	return ""
-}
-
-type isGetUserForAuthRequest_Identifier interface {
-	isGetUserForAuthRequest_Identifier()
-}
-
-type GetUserForAuthRequest_UserId struct {
-	UserId string `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3,oneof"`
-}
-
-type GetUserForAuthRequest_Email struct {
-	Email string `protobuf:"bytes,2,opt,name=email,proto3,oneof"`
-}
-
-type GetUserForAuthRequest_Username struct {
-	Username string `protobuf:"bytes,3,opt,name=username,proto3,oneof"`
-}
-
-func (*GetUserForAuthRequest_UserId) isGetUserForAuthRequest_Identifier() {}
-
-func (*GetUserForAuthRequest_Email) isGetUserForAuthRequest_Identifier() {}
-
-func (*GetUserForAuthRequest_Username) isGetUserForAuthRequest_Identifier() {}
-
-type CreateUserRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
-	PasswordHash  string                 `protobuf:"bytes,3,opt,name=password_hash,json=passwordHash,proto3" json:"password_hash,omitempty"`
-	InviteCode    *string                `protobuf:"bytes,4,opt,name=invite_code,json=inviteCode,proto3,oneof" json:"invite_code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateUserRequest) Reset() {
-	*x = CreateUserRequest{}
-	mi := &file_user_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateUserRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateUserRequest) ProtoMessage() {}
-
-func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateUserRequest.ProtoReflect.Descriptor instead.
-func (*CreateUserRequest) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *CreateUserRequest) GetUsername() string {
-	if x != nil {
-		return x.Username
-	}
-	return ""
-}
-
-func (x *CreateUserRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-func (x *CreateUserRequest) GetPasswordHash() string {
-	if x != nil {
-		return x.PasswordHash
-	}
-	return ""
-}
-
-func (x *CreateUserRequest) GetInviteCode() string {
-	if x != nil && x.InviteCode != nil {
-		return *x.InviteCode
-	}
-	return ""
-}
-
 type GetUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	User          *v1.UserProfile        `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
@@ -385,7 +219,7 @@ type GetUserResponse struct {
 
 func (x *GetUserResponse) Reset() {
 	*x = GetUserResponse{}
-	mi := &file_user_proto_msgTypes[5]
+	mi := &file_user_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -397,7 +231,7 @@ func (x *GetUserResponse) String() string {
 func (*GetUserResponse) ProtoMessage() {}
 
 func (x *GetUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[5]
+	mi := &file_user_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -410,7 +244,7 @@ func (x *GetUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserResponse.ProtoReflect.Descriptor instead.
 func (*GetUserResponse) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{5}
+	return file_user_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetUserResponse) GetUser() *v1.UserProfile {
@@ -420,28 +254,31 @@ func (x *GetUserResponse) GetUser() *v1.UserProfile {
 	return nil
 }
 
-type GetUserForAuthResponse struct {
+type CreateUserProfileRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	User          *v1.AuthUserProfile    `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	InviteCode    *string                `protobuf:"bytes,4,opt,name=invite_code,json=inviteCode,proto3,oneof" json:"invite_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetUserForAuthResponse) Reset() {
-	*x = GetUserForAuthResponse{}
-	mi := &file_user_proto_msgTypes[6]
+func (x *CreateUserProfileRequest) Reset() {
+	*x = CreateUserProfileRequest{}
+	mi := &file_user_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetUserForAuthResponse) String() string {
+func (x *CreateUserProfileRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetUserForAuthResponse) ProtoMessage() {}
+func (*CreateUserProfileRequest) ProtoMessage() {}
 
-func (x *GetUserForAuthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[6]
+func (x *CreateUserProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -452,40 +289,61 @@ func (x *GetUserForAuthResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetUserForAuthResponse.ProtoReflect.Descriptor instead.
-func (*GetUserForAuthResponse) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{6}
+// Deprecated: Use CreateUserProfileRequest.ProtoReflect.Descriptor instead.
+func (*CreateUserProfileRequest) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *GetUserForAuthResponse) GetUser() *v1.AuthUserProfile {
+func (x *CreateUserProfileRequest) GetUserId() string {
 	if x != nil {
-		return x.User
+		return x.UserId
 	}
-	return nil
+	return ""
 }
 
-type CreateUserResponse struct {
+func (x *CreateUserProfileRequest) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *CreateUserProfileRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *CreateUserProfileRequest) GetInviteCode() string {
+	if x != nil && x.InviteCode != nil {
+		return *x.InviteCode
+	}
+	return ""
+}
+
+type CreateUserProfileResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	User          *v1.UserProfile        `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreateUserResponse) Reset() {
-	*x = CreateUserResponse{}
-	mi := &file_user_proto_msgTypes[7]
+func (x *CreateUserProfileResponse) Reset() {
+	*x = CreateUserProfileResponse{}
+	mi := &file_user_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreateUserResponse) String() string {
+func (x *CreateUserProfileResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreateUserResponse) ProtoMessage() {}
+func (*CreateUserProfileResponse) ProtoMessage() {}
 
-func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_user_proto_msgTypes[7]
+func (x *CreateUserProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -496,12 +354,12 @@ func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreateUserResponse.ProtoReflect.Descriptor instead.
-func (*CreateUserResponse) Descriptor() ([]byte, []int) {
-	return file_user_proto_rawDescGZIP(), []int{7}
+// Deprecated: Use CreateUserProfileResponse.ProtoReflect.Descriptor instead.
+func (*CreateUserProfileResponse) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *CreateUserResponse) GetUser() *v1.UserProfile {
+func (x *CreateUserProfileResponse) GetUser() *v1.UserProfile {
 	if x != nil {
 		return x.User
 	}
@@ -524,31 +382,21 @@ const file_user_proto_rawDesc = "" +
 	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x12\x1c\n" +
 	"\busername\x18\x03 \x01(\tH\x00R\busernameB\f\n" +
 	"\n" +
-	"identifier\"v\n" +
-	"\x15GetUserForAuthRequest\x12\x19\n" +
-	"\auser_id\x18\x01 \x01(\tH\x00R\x06userId\x12\x16\n" +
-	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x12\x1c\n" +
-	"\busername\x18\x03 \x01(\tH\x00R\busernameB\f\n" +
-	"\n" +
-	"identifier\"\xa0\x01\n" +
-	"\x11CreateUserRequest\x12\x1a\n" +
-	"\busername\x18\x01 \x01(\tR\busername\x12\x14\n" +
-	"\x05email\x18\x02 \x01(\tR\x05email\x12#\n" +
-	"\rpassword_hash\x18\x03 \x01(\tR\fpasswordHash\x12$\n" +
+	"identifier\"=\n" +
+	"\x0fGetUserResponse\x12*\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user\"\x9b\x01\n" +
+	"\x18CreateUserProfileRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x12$\n" +
 	"\vinvite_code\x18\x04 \x01(\tH\x00R\n" +
 	"inviteCode\x88\x01\x01B\x0e\n" +
-	"\f_invite_code\"=\n" +
-	"\x0fGetUserResponse\x12*\n" +
-	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user\"H\n" +
-	"\x16GetUserForAuthResponse\x12.\n" +
-	"\x04user\x18\x01 \x01(\v2\x1a.common.v1.AuthUserProfileR\x04user\"@\n" +
-	"\x12CreateUserResponse\x12*\n" +
-	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user2\xe2\x03\n" +
+	"\f_invite_code\"G\n" +
+	"\x19CreateUserProfileResponse\x12*\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user2\xa4\x03\n" +
 	"\vUserService\x12<\n" +
-	"\aGetUser\x12\x17.user.v1.GetUserRequest\x1a\x18.user.v1.GetUserResponse\x12Q\n" +
-	"\x0eGetUserForAuth\x12\x1e.user.v1.GetUserForAuthRequest\x1a\x1f.user.v1.GetUserForAuthResponse\x12E\n" +
-	"\n" +
-	"CreateUser\x12\x1a.user.v1.CreateUserRequest\x1a\x1b.user.v1.CreateUserResponse\x12Z\n" +
+	"\aGetUser\x12\x17.user.v1.GetUserRequest\x1a\x18.user.v1.GetUserResponse\x12Z\n" +
+	"\x11CreateUserProfile\x12!.user.v1.CreateUserProfileRequest\x1a\".user.v1.CreateUserProfileResponse\x12Z\n" +
 	"\x11GetRangeUsersById\x12!.user.v1.GetRangeUsersByIdRequest\x1a\".user.v1.GetRangeUsersByIdResponse\x12V\n" +
 	"\x15SubmitBetaApplication\x12%.user.v1.SubmitBetaApplicationRequest\x1a\x16.google.protobuf.Empty\x12G\n" +
 	"\rGetBetaStatus\x12\x16.google.protobuf.Empty\x1a\x1e.user.v1.GetBetaStatusResponseB=Z;github.com/voice-chat-team/contracts/gen/go/user/v1;user_v1b\x06proto3"
@@ -565,44 +413,38 @@ func file_user_proto_rawDescGZIP() []byte {
 	return file_user_proto_rawDescData
 }
 
-var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_user_proto_goTypes = []any{
 	(*GetRangeUsersByIdRequest)(nil),         // 0: user.v1.GetRangeUsersByIdRequest
 	(*GetRangeUsersByIdResponse)(nil),        // 1: user.v1.GetRangeUsersByIdResponse
 	(*GetUserRequest)(nil),                   // 2: user.v1.GetUserRequest
-	(*GetUserForAuthRequest)(nil),            // 3: user.v1.GetUserForAuthRequest
-	(*CreateUserRequest)(nil),                // 4: user.v1.CreateUserRequest
-	(*GetUserResponse)(nil),                  // 5: user.v1.GetUserResponse
-	(*GetUserForAuthResponse)(nil),           // 6: user.v1.GetUserForAuthResponse
-	(*CreateUserResponse)(nil),               // 7: user.v1.CreateUserResponse
-	(*v1.UserProfile)(nil),                   // 8: common.v1.UserProfile
-	(*v1.AuthUserProfile)(nil),               // 9: common.v1.AuthUserProfile
-	(*v11.SubmitBetaApplicationRequest)(nil), // 10: user.v1.SubmitBetaApplicationRequest
-	(*emptypb.Empty)(nil),                    // 11: google.protobuf.Empty
-	(*v11.GetBetaStatusResponse)(nil),        // 12: user.v1.GetBetaStatusResponse
+	(*GetUserResponse)(nil),                  // 3: user.v1.GetUserResponse
+	(*CreateUserProfileRequest)(nil),         // 4: user.v1.CreateUserProfileRequest
+	(*CreateUserProfileResponse)(nil),        // 5: user.v1.CreateUserProfileResponse
+	(*v1.UserProfile)(nil),                   // 6: common.v1.UserProfile
+	(*v11.SubmitBetaApplicationRequest)(nil), // 7: user.v1.SubmitBetaApplicationRequest
+	(*emptypb.Empty)(nil),                    // 8: google.protobuf.Empty
+	(*v11.GetBetaStatusResponse)(nil),        // 9: user.v1.GetBetaStatusResponse
 }
 var file_user_proto_depIdxs = []int32{
-	8,  // 0: user.v1.GetRangeUsersByIdResponse.users:type_name -> common.v1.UserProfile
-	8,  // 1: user.v1.GetUserResponse.user:type_name -> common.v1.UserProfile
-	9,  // 2: user.v1.GetUserForAuthResponse.user:type_name -> common.v1.AuthUserProfile
-	8,  // 3: user.v1.CreateUserResponse.user:type_name -> common.v1.UserProfile
-	2,  // 4: user.v1.UserService.GetUser:input_type -> user.v1.GetUserRequest
-	3,  // 5: user.v1.UserService.GetUserForAuth:input_type -> user.v1.GetUserForAuthRequest
-	4,  // 6: user.v1.UserService.CreateUser:input_type -> user.v1.CreateUserRequest
-	0,  // 7: user.v1.UserService.GetRangeUsersById:input_type -> user.v1.GetRangeUsersByIdRequest
-	10, // 8: user.v1.UserService.SubmitBetaApplication:input_type -> user.v1.SubmitBetaApplicationRequest
-	11, // 9: user.v1.UserService.GetBetaStatus:input_type -> google.protobuf.Empty
-	5,  // 10: user.v1.UserService.GetUser:output_type -> user.v1.GetUserResponse
-	6,  // 11: user.v1.UserService.GetUserForAuth:output_type -> user.v1.GetUserForAuthResponse
-	7,  // 12: user.v1.UserService.CreateUser:output_type -> user.v1.CreateUserResponse
-	1,  // 13: user.v1.UserService.GetRangeUsersById:output_type -> user.v1.GetRangeUsersByIdResponse
-	11, // 14: user.v1.UserService.SubmitBetaApplication:output_type -> google.protobuf.Empty
-	12, // 15: user.v1.UserService.GetBetaStatus:output_type -> user.v1.GetBetaStatusResponse
-	10, // [10:16] is the sub-list for method output_type
-	4,  // [4:10] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	6, // 0: user.v1.GetRangeUsersByIdResponse.users:type_name -> common.v1.UserProfile
+	6, // 1: user.v1.GetUserResponse.user:type_name -> common.v1.UserProfile
+	6, // 2: user.v1.CreateUserProfileResponse.user:type_name -> common.v1.UserProfile
+	2, // 3: user.v1.UserService.GetUser:input_type -> user.v1.GetUserRequest
+	4, // 4: user.v1.UserService.CreateUserProfile:input_type -> user.v1.CreateUserProfileRequest
+	0, // 5: user.v1.UserService.GetRangeUsersById:input_type -> user.v1.GetRangeUsersByIdRequest
+	7, // 6: user.v1.UserService.SubmitBetaApplication:input_type -> user.v1.SubmitBetaApplicationRequest
+	8, // 7: user.v1.UserService.GetBetaStatus:input_type -> google.protobuf.Empty
+	3, // 8: user.v1.UserService.GetUser:output_type -> user.v1.GetUserResponse
+	5, // 9: user.v1.UserService.CreateUserProfile:output_type -> user.v1.CreateUserProfileResponse
+	1, // 10: user.v1.UserService.GetRangeUsersById:output_type -> user.v1.GetRangeUsersByIdResponse
+	8, // 11: user.v1.UserService.SubmitBetaApplication:output_type -> google.protobuf.Empty
+	9, // 12: user.v1.UserService.GetBetaStatus:output_type -> user.v1.GetBetaStatusResponse
+	8, // [8:13] is the sub-list for method output_type
+	3, // [3:8] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_user_proto_init() }
@@ -615,11 +457,6 @@ func file_user_proto_init() {
 		(*GetUserRequest_Email)(nil),
 		(*GetUserRequest_Username)(nil),
 	}
-	file_user_proto_msgTypes[3].OneofWrappers = []any{
-		(*GetUserForAuthRequest_UserId)(nil),
-		(*GetUserForAuthRequest_Email)(nil),
-		(*GetUserForAuthRequest_Username)(nil),
-	}
 	file_user_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -627,7 +464,7 @@ func file_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_proto_rawDesc), len(file_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

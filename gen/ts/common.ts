@@ -27,14 +27,4 @@ export interface UserProfile {
   updatedAt: string;
 }
 
-export interface AuthUserProfile {
-  id: string;
-  username: string;
-  email: string;
-  avatarUrl: string;
-  passwordHash: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
 export const COMMON_V1_PACKAGE_NAME = "common.v1";

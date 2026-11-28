@@ -10,8 +10,7 @@ import "google/protobuf/empty.proto";
 
 service UserService {
   rpc GetUser(GetUserRequest) returns (GetUserResponse);
-  rpc GetUserForAuth(GetUserForAuthRequest) returns (GetUserForAuthResponse);
-  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc CreateUserProfile(CreateUserProfileRequest) returns (CreateUserProfileResponse);
   rpc GetRangeUsersById(GetRangeUsersByIdRequest) returns (GetRangeUsersByIdResponse);
   rpc SubmitBetaApplication(SubmitBetaApplicationRequest) returns (google.protobuf.Empty);
   rpc GetBetaStatus(google.protobuf.Empty) returns (GetBetaStatusResponse);
@@ -33,29 +32,17 @@ message GetUserRequest {
   }
 }
 
-message GetUserForAuthRequest {
-  oneof identifier {
-    string user_id = 1;
-    string email = 2;
-    string username = 3;
-  }
-}
-
-message CreateUserRequest {
-  string username = 1;
-  string email = 2;
-  string password_hash = 3;
-  optional string invite_code = 4;
-}
-
 message GetUserResponse {
   common.v1.UserProfile user = 1;
 }
 
-message GetUserForAuthResponse {
-  common.v1.AuthUserProfile user = 1;
+message CreateUserProfileRequest {
+  string user_id = 1;
+  string username = 2;
+  string email = 3;
+  optional string invite_code = 4;
 }
 
-message CreateUserResponse {
+message CreateUserProfileResponse {
   common.v1.UserProfile user = 1;
 }

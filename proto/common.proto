@@ -13,16 +13,6 @@ message UserProfile {
   string updated_at = 6;
 }
 
-message AuthUserProfile {
-  string id = 1;
-  string username = 2;
-  string email = 3;
-  string avatar_url = 4;
-  string password_hash = 5;
-  string created_at = 6;
-  string updated_at = 7;
-}
-
 enum GuildRoles {
   GUILD_ROLES_OWNER = 0;
   GUILD_ROLES_ADMIN = 1;

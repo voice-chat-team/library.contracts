@@ -8,7 +8,7 @@
 import { GrpcMethod, GrpcStreamMethod } from "@nestjs/microservices";
 import { Observable } from "rxjs";
 import { GetBetaStatusResponse, SubmitBetaApplicationRequest } from "./beta";
-import { AuthUserProfile, UserProfile } from "./common";
+import { UserProfile } from "./common";
 import { Empty } from "./google/protobuf/empty";
 
 export const protobufPackage = "user.v1";
@@ -29,28 +29,18 @@ export interface GetUserRequest {
   username?: string | undefined;
 }
 
-export interface GetUserForAuthRequest {
-  userId?: string | undefined;
-  email?: string | undefined;
-  username?: string | undefined;
-}
-
-export interface CreateUserRequest {
-  username: string;
-  email: string;
-  passwordHash: string;
-  inviteCode?: string | undefined;
-}
-
 export interface GetUserResponse {
   user: UserProfile | undefined;
 }
 
-export interface GetUserForAuthResponse {
-  user: AuthUserProfile | undefined;
+export interface CreateUserProfileRequest {
+  userId: string;
+  username: string;
+  email: string;
+  inviteCode?: string | undefined;
 }
 
-export interface CreateUserResponse {
+export interface CreateUserProfileResponse {
   user: UserProfile | undefined;
 }
 
@@ -59,9 +49,7 @@ export const USER_V1_PACKAGE_NAME = "user.v1";
 export interface UserServiceClient {
   getUser(request: GetUserRequest): Observable<GetUserResponse>;
 
-  getUserForAuth(request: GetUserForAuthRequest): Observable<GetUserForAuthResponse>;
-
-  createUser(request: CreateUserRequest): Observable<CreateUserResponse>;
+  createUserProfile(request: CreateUserProfileRequest): Observable<CreateUserProfileResponse>;
 
   getRangeUsersById(request: GetRangeUsersByIdRequest): Observable<GetRangeUsersByIdResponse>;
 
@@ -73,13 +61,9 @@ export interface UserServiceClient {
 export interface UserServiceController {
   getUser(request: GetUserRequest): Promise<GetUserResponse> | Observable<GetUserResponse> | GetUserResponse;
 
-  getUserForAuth(
-    request: GetUserForAuthRequest,
-  ): Promise<GetUserForAuthResponse> | Observable<GetUserForAuthResponse> | GetUserForAuthResponse;
-
-  createUser(
-    request: CreateUserRequest,
-  ): Promise<CreateUserResponse> | Observable<CreateUserResponse> | CreateUserResponse;
+  createUserProfile(
+    request: CreateUserProfileRequest,
+  ): Promise<CreateUserProfileResponse> | Observable<CreateUserProfileResponse> | CreateUserProfileResponse;
 
   getRangeUsersById(
     request: GetRangeUsersByIdRequest,
@@ -96,8 +80,7 @@ export function UserServiceControllerMethods() {
   return function (constructor: Function) {
     const grpcMethods: string[] = [
       "getUser",
-      "getUserForAuth",
-      "createUser",
+      "createUserProfile",
       "getRangeUsersById",
       "submitBetaApplication",
       "getBetaStatus",
