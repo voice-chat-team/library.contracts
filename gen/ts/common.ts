@@ -21,7 +21,6 @@ export enum GuildRoles {
 export interface UserProfile {
   id: string;
   username: string;
-  email?: string | undefined;
   avatarUrl: string;
   createdAt: string;
   updatedAt: string;

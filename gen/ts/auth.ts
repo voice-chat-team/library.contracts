@@ -12,6 +12,14 @@ export const protobufPackage = "auth.v1";
 
 export const protobufFileName = "auth.proto";
 
+export interface GetAccountEmailRequest {
+  userId: string;
+}
+
+export interface GetAccountEmailResponse {
+  email: string;
+}
+
 export interface VerifyTokenRequest {
   token: string;
 }
@@ -62,6 +70,8 @@ export interface AuthServiceClient {
   verifyToken(request: VerifyTokenRequest): Observable<VerifyTokenResponse>;
 
   refreshToken(request: RefreshTokenRequest): Observable<RefreshTokenResponse>;
+
+  getAccountEmail(request: GetAccountEmailRequest): Observable<GetAccountEmailResponse>;
 }
 
 export interface AuthServiceController {
@@ -78,11 +88,15 @@ export interface AuthServiceController {
   refreshToken(
     request: RefreshTokenRequest,
   ): Promise<RefreshTokenResponse> | Observable<RefreshTokenResponse> | RefreshTokenResponse;
+
+  getAccountEmail(
+    request: GetAccountEmailRequest,
+  ): Promise<GetAccountEmailResponse> | Observable<GetAccountEmailResponse> | GetAccountEmailResponse;
 }
 
 export function AuthServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = ["login", "registration", "verifyToken", "refreshToken"];
+    const grpcMethods: string[] = ["login", "registration", "verifyToken", "refreshToken", "getAccountEmail"];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
       GrpcMethod("AuthService", method)(constructor.prototype[method], method, descriptor);

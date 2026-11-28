@@ -117,7 +117,6 @@ type GetUserRequest struct {
 	// Types that are valid to be assigned to Identifier:
 	//
 	//	*GetUserRequest_UserId
-	//	*GetUserRequest_Email
 	//	*GetUserRequest_Username
 	Identifier    isGetUserRequest_Identifier `protobuf_oneof:"identifier"`
 	unknownFields protoimpl.UnknownFields
@@ -170,15 +169,6 @@ func (x *GetUserRequest) GetUserId() string {
 	return ""
 }
 
-func (x *GetUserRequest) GetEmail() string {
-	if x != nil {
-		if x, ok := x.Identifier.(*GetUserRequest_Email); ok {
-			return x.Email
-		}
-	}
-	return ""
-}
-
 func (x *GetUserRequest) GetUsername() string {
 	if x != nil {
 		if x, ok := x.Identifier.(*GetUserRequest_Username); ok {
@@ -196,17 +186,11 @@ type GetUserRequest_UserId struct {
 	UserId string `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3,oneof"`
 }
 
-type GetUserRequest_Email struct {
-	Email string `protobuf:"bytes,2,opt,name=email,proto3,oneof"`
-}
-
 type GetUserRequest_Username struct {
 	Username string `protobuf:"bytes,3,opt,name=username,proto3,oneof"`
 }
 
 func (*GetUserRequest_UserId) isGetUserRequest_Identifier() {}
-
-func (*GetUserRequest_Email) isGetUserRequest_Identifier() {}
 
 func (*GetUserRequest_Username) isGetUserRequest_Identifier() {}
 
@@ -258,7 +242,7 @@ type CreateUserProfileRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	Email         *string                `protobuf:"bytes,3,opt,name=email,proto3,oneof" json:"email,omitempty"`
 	InviteCode    *string                `protobuf:"bytes,4,opt,name=invite_code,json=inviteCode,proto3,oneof" json:"invite_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -309,8 +293,8 @@ func (x *CreateUserProfileRequest) GetUsername() string {
 }
 
 func (x *CreateUserProfileRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
+	if x != nil && x.Email != nil {
+		return *x.Email
 	}
 	return ""
 }
@@ -376,21 +360,21 @@ const file_user_proto_rawDesc = "" +
 	"\x18GetRangeUsersByIdRequest\x12\x19\n" +
 	"\busers_id\x18\x01 \x03(\tR\ausersId\"I\n" +
 	"\x19GetRangeUsersByIdResponse\x12,\n" +
-	"\x05users\x18\x01 \x03(\v2\x16.common.v1.UserProfileR\x05users\"o\n" +
+	"\x05users\x18\x01 \x03(\v2\x16.common.v1.UserProfileR\x05users\"d\n" +
 	"\x0eGetUserRequest\x12\x19\n" +
-	"\auser_id\x18\x01 \x01(\tH\x00R\x06userId\x12\x16\n" +
-	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x12\x1c\n" +
+	"\auser_id\x18\x01 \x01(\tH\x00R\x06userId\x12\x1c\n" +
 	"\busername\x18\x03 \x01(\tH\x00R\busernameB\f\n" +
 	"\n" +
-	"identifier\"=\n" +
+	"identifierJ\x04\b\x02\x10\x03R\x05email\"=\n" +
 	"\x0fGetUserResponse\x12*\n" +
-	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user\"\x9b\x01\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user\"\xaa\x01\n" +
 	"\x18CreateUserProfileRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1a\n" +
-	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
-	"\x05email\x18\x03 \x01(\tR\x05email\x12$\n" +
-	"\vinvite_code\x18\x04 \x01(\tH\x00R\n" +
-	"inviteCode\x88\x01\x01B\x0e\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x19\n" +
+	"\x05email\x18\x03 \x01(\tH\x00R\x05email\x88\x01\x01\x12$\n" +
+	"\vinvite_code\x18\x04 \x01(\tH\x01R\n" +
+	"inviteCode\x88\x01\x01B\b\n" +
+	"\x06_emailB\x0e\n" +
 	"\f_invite_code\"G\n" +
 	"\x19CreateUserProfileResponse\x12*\n" +
 	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user2\xa4\x03\n" +
@@ -454,7 +438,6 @@ func file_user_proto_init() {
 	}
 	file_user_proto_msgTypes[2].OneofWrappers = []any{
 		(*GetUserRequest_UserId)(nil),
-		(*GetUserRequest_Email)(nil),
 		(*GetUserRequest_Username)(nil),
 	}
 	file_user_proto_msgTypes[4].OneofWrappers = []any{}

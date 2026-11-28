@@ -25,7 +25,6 @@ export interface GetRangeUsersByIdResponse {
 
 export interface GetUserRequest {
   userId?: string | undefined;
-  email?: string | undefined;
   username?: string | undefined;
 }
 
@@ -36,7 +35,7 @@ export interface GetUserResponse {
 export interface CreateUserProfileRequest {
   userId: string;
   username: string;
-  email: string;
+  email?: string | undefined;
   inviteCode?: string | undefined;
 }
 

@@ -9,6 +9,15 @@ service AuthService {
   rpc Registration(RegistrationRequest) returns (RegistrationResponse);
   rpc VerifyToken(VerifyTokenRequest) returns (VerifyTokenResponse);
   rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+  rpc GetAccountEmail(GetAccountEmailRequest) returns (GetAccountEmailResponse);
+}
+
+message GetAccountEmailRequest {
+  string user_id = 1;
+}
+
+message GetAccountEmailResponse {
+  string email = 1;
 }
 
 message VerifyTokenRequest {

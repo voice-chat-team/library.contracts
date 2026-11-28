@@ -5,9 +5,11 @@ package common.v1;
 option go_package = "github.com/voice-chat-team/contracts/gen/go/common/v1;common_v1";
 
 message UserProfile {
+  reserved 3;
+  reserved "email";
+
   string id = 1;
   string username = 2;
-  optional string email = 3;
   string avatar_url = 4;
   string created_at = 5;
   string updated_at = 6;
