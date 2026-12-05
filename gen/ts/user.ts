@@ -43,6 +43,73 @@ export interface CreateUserProfileResponse {
   user: UserProfile | undefined;
 }
 
+export interface PersonalTask {
+  id: string;
+  title: string;
+  description: string;
+  dueDate?: string | undefined;
+  priority?: string | undefined;
+  completedAt?: string | undefined;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PersonalTaskFields {
+  title: string;
+  description: string;
+  dueDate?: string | undefined;
+  priority?: string | undefined;
+}
+
+export interface GetPersonalTasksRequest {
+  userId: string;
+  completed: boolean;
+  page: number;
+  limit: number;
+}
+
+export interface GetPersonalTasksResponse {
+  tasks: PersonalTask[];
+  nextPage?: number | undefined;
+}
+
+export interface CreatePersonalTaskRequest {
+  userId: string;
+  fields: PersonalTaskFields | undefined;
+}
+
+export interface UpdatePersonalTaskRequest {
+  userId: string;
+  taskId: string;
+  fields: PersonalTaskFields | undefined;
+}
+
+export interface SetPersonalTaskCompletionRequest {
+  userId: string;
+  taskId: string;
+  completed: boolean;
+}
+
+export interface DeletePersonalTaskRequest {
+  userId: string;
+  taskId: string;
+}
+
+export interface CreatePersonalTaskResponse {
+  task: PersonalTask | undefined;
+}
+
+export interface UpdatePersonalTaskResponse {
+  task: PersonalTask | undefined;
+}
+
+export interface SetPersonalTaskCompletionResponse {
+  task: PersonalTask | undefined;
+}
+
+export interface DeletePersonalTaskResponse {
+}
+
 export const USER_V1_PACKAGE_NAME = "user.v1";
 
 export interface UserServiceClient {
@@ -55,6 +122,16 @@ export interface UserServiceClient {
   submitBetaApplication(request: SubmitBetaApplicationRequest): Observable<Empty>;
 
   getBetaStatus(request: Empty): Observable<GetBetaStatusResponse>;
+
+  getPersonalTasks(request: GetPersonalTasksRequest): Observable<GetPersonalTasksResponse>;
+
+  createPersonalTask(request: CreatePersonalTaskRequest): Observable<CreatePersonalTaskResponse>;
+
+  updatePersonalTask(request: UpdatePersonalTaskRequest): Observable<UpdatePersonalTaskResponse>;
+
+  setPersonalTaskCompletion(request: SetPersonalTaskCompletionRequest): Observable<SetPersonalTaskCompletionResponse>;
+
+  deletePersonalTask(request: DeletePersonalTaskRequest): Observable<DeletePersonalTaskResponse>;
 }
 
 export interface UserServiceController {
@@ -73,6 +150,29 @@ export interface UserServiceController {
   getBetaStatus(
     request: Empty,
   ): Promise<GetBetaStatusResponse> | Observable<GetBetaStatusResponse> | GetBetaStatusResponse;
+
+  getPersonalTasks(
+    request: GetPersonalTasksRequest,
+  ): Promise<GetPersonalTasksResponse> | Observable<GetPersonalTasksResponse> | GetPersonalTasksResponse;
+
+  createPersonalTask(
+    request: CreatePersonalTaskRequest,
+  ): Promise<CreatePersonalTaskResponse> | Observable<CreatePersonalTaskResponse> | CreatePersonalTaskResponse;
+
+  updatePersonalTask(
+    request: UpdatePersonalTaskRequest,
+  ): Promise<UpdatePersonalTaskResponse> | Observable<UpdatePersonalTaskResponse> | UpdatePersonalTaskResponse;
+
+  setPersonalTaskCompletion(
+    request: SetPersonalTaskCompletionRequest,
+  ):
+    | Promise<SetPersonalTaskCompletionResponse>
+    | Observable<SetPersonalTaskCompletionResponse>
+    | SetPersonalTaskCompletionResponse;
+
+  deletePersonalTask(
+    request: DeletePersonalTaskRequest,
+  ): Promise<DeletePersonalTaskResponse> | Observable<DeletePersonalTaskResponse> | DeletePersonalTaskResponse;
 }
 
 export function UserServiceControllerMethods() {
@@ -83,6 +183,11 @@ export function UserServiceControllerMethods() {
       "getRangeUsersById",
       "submitBetaApplication",
       "getBetaStatus",
+      "getPersonalTasks",
+      "createPersonalTask",
+      "updatePersonalTask",
+      "setPersonalTaskCompletion",
+      "deletePersonalTask",
     ];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);

@@ -21,11 +21,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_GetUser_FullMethodName               = "/user.v1.UserService/GetUser"
-	UserService_CreateUserProfile_FullMethodName     = "/user.v1.UserService/CreateUserProfile"
-	UserService_GetRangeUsersById_FullMethodName     = "/user.v1.UserService/GetRangeUsersById"
-	UserService_SubmitBetaApplication_FullMethodName = "/user.v1.UserService/SubmitBetaApplication"
-	UserService_GetBetaStatus_FullMethodName         = "/user.v1.UserService/GetBetaStatus"
+	UserService_GetUser_FullMethodName                   = "/user.v1.UserService/GetUser"
+	UserService_CreateUserProfile_FullMethodName         = "/user.v1.UserService/CreateUserProfile"
+	UserService_GetRangeUsersById_FullMethodName         = "/user.v1.UserService/GetRangeUsersById"
+	UserService_SubmitBetaApplication_FullMethodName     = "/user.v1.UserService/SubmitBetaApplication"
+	UserService_GetBetaStatus_FullMethodName             = "/user.v1.UserService/GetBetaStatus"
+	UserService_GetPersonalTasks_FullMethodName          = "/user.v1.UserService/GetPersonalTasks"
+	UserService_CreatePersonalTask_FullMethodName        = "/user.v1.UserService/CreatePersonalTask"
+	UserService_UpdatePersonalTask_FullMethodName        = "/user.v1.UserService/UpdatePersonalTask"
+	UserService_SetPersonalTaskCompletion_FullMethodName = "/user.v1.UserService/SetPersonalTaskCompletion"
+	UserService_DeletePersonalTask_FullMethodName        = "/user.v1.UserService/DeletePersonalTask"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -37,6 +42,11 @@ type UserServiceClient interface {
 	GetRangeUsersById(ctx context.Context, in *GetRangeUsersByIdRequest, opts ...grpc.CallOption) (*GetRangeUsersByIdResponse, error)
 	SubmitBetaApplication(ctx context.Context, in *v1.SubmitBetaApplicationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	GetBetaStatus(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.GetBetaStatusResponse, error)
+	GetPersonalTasks(ctx context.Context, in *GetPersonalTasksRequest, opts ...grpc.CallOption) (*GetPersonalTasksResponse, error)
+	CreatePersonalTask(ctx context.Context, in *CreatePersonalTaskRequest, opts ...grpc.CallOption) (*CreatePersonalTaskResponse, error)
+	UpdatePersonalTask(ctx context.Context, in *UpdatePersonalTaskRequest, opts ...grpc.CallOption) (*UpdatePersonalTaskResponse, error)
+	SetPersonalTaskCompletion(ctx context.Context, in *SetPersonalTaskCompletionRequest, opts ...grpc.CallOption) (*SetPersonalTaskCompletionResponse, error)
+	DeletePersonalTask(ctx context.Context, in *DeletePersonalTaskRequest, opts ...grpc.CallOption) (*DeletePersonalTaskResponse, error)
 }
 
 type userServiceClient struct {
@@ -97,6 +107,56 @@ func (c *userServiceClient) GetBetaStatus(ctx context.Context, in *emptypb.Empty
 	return out, nil
 }
 
+func (c *userServiceClient) GetPersonalTasks(ctx context.Context, in *GetPersonalTasksRequest, opts ...grpc.CallOption) (*GetPersonalTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPersonalTasksResponse)
+	err := c.cc.Invoke(ctx, UserService_GetPersonalTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) CreatePersonalTask(ctx context.Context, in *CreatePersonalTaskRequest, opts ...grpc.CallOption) (*CreatePersonalTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreatePersonalTaskResponse)
+	err := c.cc.Invoke(ctx, UserService_CreatePersonalTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) UpdatePersonalTask(ctx context.Context, in *UpdatePersonalTaskRequest, opts ...grpc.CallOption) (*UpdatePersonalTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdatePersonalTaskResponse)
+	err := c.cc.Invoke(ctx, UserService_UpdatePersonalTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) SetPersonalTaskCompletion(ctx context.Context, in *SetPersonalTaskCompletionRequest, opts ...grpc.CallOption) (*SetPersonalTaskCompletionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetPersonalTaskCompletionResponse)
+	err := c.cc.Invoke(ctx, UserService_SetPersonalTaskCompletion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) DeletePersonalTask(ctx context.Context, in *DeletePersonalTaskRequest, opts ...grpc.CallOption) (*DeletePersonalTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeletePersonalTaskResponse)
+	err := c.cc.Invoke(ctx, UserService_DeletePersonalTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -106,6 +166,11 @@ type UserServiceServer interface {
 	GetRangeUsersById(context.Context, *GetRangeUsersByIdRequest) (*GetRangeUsersByIdResponse, error)
 	SubmitBetaApplication(context.Context, *v1.SubmitBetaApplicationRequest) (*emptypb.Empty, error)
 	GetBetaStatus(context.Context, *emptypb.Empty) (*v1.GetBetaStatusResponse, error)
+	GetPersonalTasks(context.Context, *GetPersonalTasksRequest) (*GetPersonalTasksResponse, error)
+	CreatePersonalTask(context.Context, *CreatePersonalTaskRequest) (*CreatePersonalTaskResponse, error)
+	UpdatePersonalTask(context.Context, *UpdatePersonalTaskRequest) (*UpdatePersonalTaskResponse, error)
+	SetPersonalTaskCompletion(context.Context, *SetPersonalTaskCompletionRequest) (*SetPersonalTaskCompletionResponse, error)
+	DeletePersonalTask(context.Context, *DeletePersonalTaskRequest) (*DeletePersonalTaskResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -130,6 +195,21 @@ func (UnimplementedUserServiceServer) SubmitBetaApplication(context.Context, *v1
 }
 func (UnimplementedUserServiceServer) GetBetaStatus(context.Context, *emptypb.Empty) (*v1.GetBetaStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetBetaStatus not implemented")
+}
+func (UnimplementedUserServiceServer) GetPersonalTasks(context.Context, *GetPersonalTasksRequest) (*GetPersonalTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPersonalTasks not implemented")
+}
+func (UnimplementedUserServiceServer) CreatePersonalTask(context.Context, *CreatePersonalTaskRequest) (*CreatePersonalTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreatePersonalTask not implemented")
+}
+func (UnimplementedUserServiceServer) UpdatePersonalTask(context.Context, *UpdatePersonalTaskRequest) (*UpdatePersonalTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdatePersonalTask not implemented")
+}
+func (UnimplementedUserServiceServer) SetPersonalTaskCompletion(context.Context, *SetPersonalTaskCompletionRequest) (*SetPersonalTaskCompletionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetPersonalTaskCompletion not implemented")
+}
+func (UnimplementedUserServiceServer) DeletePersonalTask(context.Context, *DeletePersonalTaskRequest) (*DeletePersonalTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeletePersonalTask not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -242,6 +322,96 @@ func _UserService_GetBetaStatus_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_GetPersonalTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPersonalTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetPersonalTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetPersonalTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetPersonalTasks(ctx, req.(*GetPersonalTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_CreatePersonalTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreatePersonalTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).CreatePersonalTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_CreatePersonalTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).CreatePersonalTask(ctx, req.(*CreatePersonalTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_UpdatePersonalTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdatePersonalTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).UpdatePersonalTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_UpdatePersonalTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).UpdatePersonalTask(ctx, req.(*UpdatePersonalTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_SetPersonalTaskCompletion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetPersonalTaskCompletionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).SetPersonalTaskCompletion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_SetPersonalTaskCompletion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).SetPersonalTaskCompletion(ctx, req.(*SetPersonalTaskCompletionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_DeletePersonalTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeletePersonalTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).DeletePersonalTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_DeletePersonalTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).DeletePersonalTask(ctx, req.(*DeletePersonalTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -268,6 +438,26 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetBetaStatus",
 			Handler:    _UserService_GetBetaStatus_Handler,
+		},
+		{
+			MethodName: "GetPersonalTasks",
+			Handler:    _UserService_GetPersonalTasks_Handler,
+		},
+		{
+			MethodName: "CreatePersonalTask",
+			Handler:    _UserService_CreatePersonalTask_Handler,
+		},
+		{
+			MethodName: "UpdatePersonalTask",
+			Handler:    _UserService_UpdatePersonalTask_Handler,
+		},
+		{
+			MethodName: "SetPersonalTaskCompletion",
+			Handler:    _UserService_SetPersonalTaskCompletion_Handler,
+		},
+		{
+			MethodName: "DeletePersonalTask",
+			Handler:    _UserService_DeletePersonalTask_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -350,6 +350,686 @@ func (x *CreateUserProfileResponse) GetUser() *v1.UserProfile {
 	return nil
 }
 
+type PersonalTask struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	DueDate       *string                `protobuf:"bytes,4,opt,name=due_date,json=dueDate,proto3,oneof" json:"due_date,omitempty"`
+	Priority      *string                `protobuf:"bytes,5,opt,name=priority,proto3,oneof" json:"priority,omitempty"`
+	CompletedAt   *string                `protobuf:"bytes,6,opt,name=completed_at,json=completedAt,proto3,oneof" json:"completed_at,omitempty"`
+	CreatedAt     string                 `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     string                 `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PersonalTask) Reset() {
+	*x = PersonalTask{}
+	mi := &file_user_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PersonalTask) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PersonalTask) ProtoMessage() {}
+
+func (x *PersonalTask) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PersonalTask.ProtoReflect.Descriptor instead.
+func (*PersonalTask) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *PersonalTask) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PersonalTask) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *PersonalTask) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *PersonalTask) GetDueDate() string {
+	if x != nil && x.DueDate != nil {
+		return *x.DueDate
+	}
+	return ""
+}
+
+func (x *PersonalTask) GetPriority() string {
+	if x != nil && x.Priority != nil {
+		return *x.Priority
+	}
+	return ""
+}
+
+func (x *PersonalTask) GetCompletedAt() string {
+	if x != nil && x.CompletedAt != nil {
+		return *x.CompletedAt
+	}
+	return ""
+}
+
+func (x *PersonalTask) GetCreatedAt() string {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return ""
+}
+
+func (x *PersonalTask) GetUpdatedAt() string {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return ""
+}
+
+type PersonalTaskFields struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
+	Description   string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	DueDate       *string                `protobuf:"bytes,3,opt,name=due_date,json=dueDate,proto3,oneof" json:"due_date,omitempty"`
+	Priority      *string                `protobuf:"bytes,4,opt,name=priority,proto3,oneof" json:"priority,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PersonalTaskFields) Reset() {
+	*x = PersonalTaskFields{}
+	mi := &file_user_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PersonalTaskFields) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PersonalTaskFields) ProtoMessage() {}
+
+func (x *PersonalTaskFields) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PersonalTaskFields.ProtoReflect.Descriptor instead.
+func (*PersonalTaskFields) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *PersonalTaskFields) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *PersonalTaskFields) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *PersonalTaskFields) GetDueDate() string {
+	if x != nil && x.DueDate != nil {
+		return *x.DueDate
+	}
+	return ""
+}
+
+func (x *PersonalTaskFields) GetPriority() string {
+	if x != nil && x.Priority != nil {
+		return *x.Priority
+	}
+	return ""
+}
+
+type GetPersonalTasksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Completed     bool                   `protobuf:"varint,2,opt,name=completed,proto3" json:"completed,omitempty"`
+	Page          uint32                 `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	Limit         uint32                 `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPersonalTasksRequest) Reset() {
+	*x = GetPersonalTasksRequest{}
+	mi := &file_user_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPersonalTasksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPersonalTasksRequest) ProtoMessage() {}
+
+func (x *GetPersonalTasksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPersonalTasksRequest.ProtoReflect.Descriptor instead.
+func (*GetPersonalTasksRequest) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetPersonalTasksRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *GetPersonalTasksRequest) GetCompleted() bool {
+	if x != nil {
+		return x.Completed
+	}
+	return false
+}
+
+func (x *GetPersonalTasksRequest) GetPage() uint32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetPersonalTasksRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type GetPersonalTasksResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tasks         []*PersonalTask        `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	NextPage      *uint32                `protobuf:"varint,2,opt,name=next_page,json=nextPage,proto3,oneof" json:"next_page,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPersonalTasksResponse) Reset() {
+	*x = GetPersonalTasksResponse{}
+	mi := &file_user_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPersonalTasksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPersonalTasksResponse) ProtoMessage() {}
+
+func (x *GetPersonalTasksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPersonalTasksResponse.ProtoReflect.Descriptor instead.
+func (*GetPersonalTasksResponse) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetPersonalTasksResponse) GetTasks() []*PersonalTask {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
+}
+
+func (x *GetPersonalTasksResponse) GetNextPage() uint32 {
+	if x != nil && x.NextPage != nil {
+		return *x.NextPage
+	}
+	return 0
+}
+
+type CreatePersonalTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Fields        *PersonalTaskFields    `protobuf:"bytes,2,opt,name=fields,proto3" json:"fields,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreatePersonalTaskRequest) Reset() {
+	*x = CreatePersonalTaskRequest{}
+	mi := &file_user_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreatePersonalTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreatePersonalTaskRequest) ProtoMessage() {}
+
+func (x *CreatePersonalTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreatePersonalTaskRequest.ProtoReflect.Descriptor instead.
+func (*CreatePersonalTaskRequest) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CreatePersonalTaskRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *CreatePersonalTaskRequest) GetFields() *PersonalTaskFields {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+type UpdatePersonalTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Fields        *PersonalTaskFields    `protobuf:"bytes,3,opt,name=fields,proto3" json:"fields,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdatePersonalTaskRequest) Reset() {
+	*x = UpdatePersonalTaskRequest{}
+	mi := &file_user_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdatePersonalTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdatePersonalTaskRequest) ProtoMessage() {}
+
+func (x *UpdatePersonalTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdatePersonalTaskRequest.ProtoReflect.Descriptor instead.
+func (*UpdatePersonalTaskRequest) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *UpdatePersonalTaskRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *UpdatePersonalTaskRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *UpdatePersonalTaskRequest) GetFields() *PersonalTaskFields {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+type SetPersonalTaskCompletionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Completed     bool                   `protobuf:"varint,3,opt,name=completed,proto3" json:"completed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetPersonalTaskCompletionRequest) Reset() {
+	*x = SetPersonalTaskCompletionRequest{}
+	mi := &file_user_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetPersonalTaskCompletionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetPersonalTaskCompletionRequest) ProtoMessage() {}
+
+func (x *SetPersonalTaskCompletionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetPersonalTaskCompletionRequest.ProtoReflect.Descriptor instead.
+func (*SetPersonalTaskCompletionRequest) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *SetPersonalTaskCompletionRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *SetPersonalTaskCompletionRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *SetPersonalTaskCompletionRequest) GetCompleted() bool {
+	if x != nil {
+		return x.Completed
+	}
+	return false
+}
+
+type DeletePersonalTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePersonalTaskRequest) Reset() {
+	*x = DeletePersonalTaskRequest{}
+	mi := &file_user_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePersonalTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePersonalTaskRequest) ProtoMessage() {}
+
+func (x *DeletePersonalTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePersonalTaskRequest.ProtoReflect.Descriptor instead.
+func (*DeletePersonalTaskRequest) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *DeletePersonalTaskRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *DeletePersonalTaskRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+type CreatePersonalTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          *PersonalTask          `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreatePersonalTaskResponse) Reset() {
+	*x = CreatePersonalTaskResponse{}
+	mi := &file_user_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreatePersonalTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreatePersonalTaskResponse) ProtoMessage() {}
+
+func (x *CreatePersonalTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreatePersonalTaskResponse.ProtoReflect.Descriptor instead.
+func (*CreatePersonalTaskResponse) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *CreatePersonalTaskResponse) GetTask() *PersonalTask {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
+type UpdatePersonalTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          *PersonalTask          `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdatePersonalTaskResponse) Reset() {
+	*x = UpdatePersonalTaskResponse{}
+	mi := &file_user_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdatePersonalTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdatePersonalTaskResponse) ProtoMessage() {}
+
+func (x *UpdatePersonalTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdatePersonalTaskResponse.ProtoReflect.Descriptor instead.
+func (*UpdatePersonalTaskResponse) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *UpdatePersonalTaskResponse) GetTask() *PersonalTask {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
+type SetPersonalTaskCompletionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          *PersonalTask          `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetPersonalTaskCompletionResponse) Reset() {
+	*x = SetPersonalTaskCompletionResponse{}
+	mi := &file_user_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetPersonalTaskCompletionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetPersonalTaskCompletionResponse) ProtoMessage() {}
+
+func (x *SetPersonalTaskCompletionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetPersonalTaskCompletionResponse.ProtoReflect.Descriptor instead.
+func (*SetPersonalTaskCompletionResponse) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SetPersonalTaskCompletionResponse) GetTask() *PersonalTask {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
+type DeletePersonalTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePersonalTaskResponse) Reset() {
+	*x = DeletePersonalTaskResponse{}
+	mi := &file_user_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePersonalTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePersonalTaskResponse) ProtoMessage() {}
+
+func (x *DeletePersonalTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePersonalTaskResponse.ProtoReflect.Descriptor instead.
+func (*DeletePersonalTaskResponse) Descriptor() ([]byte, []int) {
+	return file_user_proto_rawDescGZIP(), []int{17}
+}
+
 var File_user_proto protoreflect.FileDescriptor
 
 const file_user_proto_rawDesc = "" +
@@ -377,13 +1057,70 @@ const file_user_proto_rawDesc = "" +
 	"\x06_emailB\x0e\n" +
 	"\f_invite_code\"G\n" +
 	"\x19CreateUserProfileResponse\x12*\n" +
-	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user2\xa4\x03\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.common.v1.UserProfileR\x04user\"\xa8\x02\n" +
+	"\fPersonalTask\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x1e\n" +
+	"\bdue_date\x18\x04 \x01(\tH\x00R\adueDate\x88\x01\x01\x12\x1f\n" +
+	"\bpriority\x18\x05 \x01(\tH\x01R\bpriority\x88\x01\x01\x12&\n" +
+	"\fcompleted_at\x18\x06 \x01(\tH\x02R\vcompletedAt\x88\x01\x01\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\a \x01(\tR\tcreatedAt\x12\x1d\n" +
+	"\n" +
+	"updated_at\x18\b \x01(\tR\tupdatedAtB\v\n" +
+	"\t_due_dateB\v\n" +
+	"\t_priorityB\x0f\n" +
+	"\r_completed_at\"\xa7\x01\n" +
+	"\x12PersonalTaskFields\x12\x14\n" +
+	"\x05title\x18\x01 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1e\n" +
+	"\bdue_date\x18\x03 \x01(\tH\x00R\adueDate\x88\x01\x01\x12\x1f\n" +
+	"\bpriority\x18\x04 \x01(\tH\x01R\bpriority\x88\x01\x01B\v\n" +
+	"\t_due_dateB\v\n" +
+	"\t_priority\"z\n" +
+	"\x17GetPersonalTasksRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1c\n" +
+	"\tcompleted\x18\x02 \x01(\bR\tcompleted\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\rR\x04page\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\rR\x05limit\"w\n" +
+	"\x18GetPersonalTasksResponse\x12+\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x15.user.v1.PersonalTaskR\x05tasks\x12 \n" +
+	"\tnext_page\x18\x02 \x01(\rH\x00R\bnextPage\x88\x01\x01B\f\n" +
+	"\n" +
+	"_next_page\"i\n" +
+	"\x19CreatePersonalTaskRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x123\n" +
+	"\x06fields\x18\x02 \x01(\v2\x1b.user.v1.PersonalTaskFieldsR\x06fields\"\x82\x01\n" +
+	"\x19UpdatePersonalTaskRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x17\n" +
+	"\atask_id\x18\x02 \x01(\tR\x06taskId\x123\n" +
+	"\x06fields\x18\x03 \x01(\v2\x1b.user.v1.PersonalTaskFieldsR\x06fields\"r\n" +
+	" SetPersonalTaskCompletionRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x17\n" +
+	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12\x1c\n" +
+	"\tcompleted\x18\x03 \x01(\bR\tcompleted\"M\n" +
+	"\x19DeletePersonalTaskRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x17\n" +
+	"\atask_id\x18\x02 \x01(\tR\x06taskId\"G\n" +
+	"\x1aCreatePersonalTaskResponse\x12)\n" +
+	"\x04task\x18\x01 \x01(\v2\x15.user.v1.PersonalTaskR\x04task\"G\n" +
+	"\x1aUpdatePersonalTaskResponse\x12)\n" +
+	"\x04task\x18\x01 \x01(\v2\x15.user.v1.PersonalTaskR\x04task\"N\n" +
+	"!SetPersonalTaskCompletionResponse\x12)\n" +
+	"\x04task\x18\x01 \x01(\v2\x15.user.v1.PersonalTaskR\x04task\"\x1c\n" +
+	"\x1aDeletePersonalTaskResponse2\x8e\a\n" +
 	"\vUserService\x12<\n" +
 	"\aGetUser\x12\x17.user.v1.GetUserRequest\x1a\x18.user.v1.GetUserResponse\x12Z\n" +
 	"\x11CreateUserProfile\x12!.user.v1.CreateUserProfileRequest\x1a\".user.v1.CreateUserProfileResponse\x12Z\n" +
 	"\x11GetRangeUsersById\x12!.user.v1.GetRangeUsersByIdRequest\x1a\".user.v1.GetRangeUsersByIdResponse\x12V\n" +
 	"\x15SubmitBetaApplication\x12%.user.v1.SubmitBetaApplicationRequest\x1a\x16.google.protobuf.Empty\x12G\n" +
-	"\rGetBetaStatus\x12\x16.google.protobuf.Empty\x1a\x1e.user.v1.GetBetaStatusResponseB=Z;github.com/voice-chat-team/contracts/gen/go/user/v1;user_v1b\x06proto3"
+	"\rGetBetaStatus\x12\x16.google.protobuf.Empty\x1a\x1e.user.v1.GetBetaStatusResponse\x12W\n" +
+	"\x10GetPersonalTasks\x12 .user.v1.GetPersonalTasksRequest\x1a!.user.v1.GetPersonalTasksResponse\x12]\n" +
+	"\x12CreatePersonalTask\x12\".user.v1.CreatePersonalTaskRequest\x1a#.user.v1.CreatePersonalTaskResponse\x12]\n" +
+	"\x12UpdatePersonalTask\x12\".user.v1.UpdatePersonalTaskRequest\x1a#.user.v1.UpdatePersonalTaskResponse\x12r\n" +
+	"\x19SetPersonalTaskCompletion\x12).user.v1.SetPersonalTaskCompletionRequest\x1a*.user.v1.SetPersonalTaskCompletionResponse\x12]\n" +
+	"\x12DeletePersonalTask\x12\".user.v1.DeletePersonalTaskRequest\x1a#.user.v1.DeletePersonalTaskResponseB=Z;github.com/voice-chat-team/contracts/gen/go/user/v1;user_v1b\x06proto3"
 
 var (
 	file_user_proto_rawDescOnce sync.Once
@@ -397,38 +1134,66 @@ func file_user_proto_rawDescGZIP() []byte {
 	return file_user_proto_rawDescData
 }
 
-var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_user_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_user_proto_goTypes = []any{
-	(*GetRangeUsersByIdRequest)(nil),         // 0: user.v1.GetRangeUsersByIdRequest
-	(*GetRangeUsersByIdResponse)(nil),        // 1: user.v1.GetRangeUsersByIdResponse
-	(*GetUserRequest)(nil),                   // 2: user.v1.GetUserRequest
-	(*GetUserResponse)(nil),                  // 3: user.v1.GetUserResponse
-	(*CreateUserProfileRequest)(nil),         // 4: user.v1.CreateUserProfileRequest
-	(*CreateUserProfileResponse)(nil),        // 5: user.v1.CreateUserProfileResponse
-	(*v1.UserProfile)(nil),                   // 6: common.v1.UserProfile
-	(*v11.SubmitBetaApplicationRequest)(nil), // 7: user.v1.SubmitBetaApplicationRequest
-	(*emptypb.Empty)(nil),                    // 8: google.protobuf.Empty
-	(*v11.GetBetaStatusResponse)(nil),        // 9: user.v1.GetBetaStatusResponse
+	(*GetRangeUsersByIdRequest)(nil),          // 0: user.v1.GetRangeUsersByIdRequest
+	(*GetRangeUsersByIdResponse)(nil),         // 1: user.v1.GetRangeUsersByIdResponse
+	(*GetUserRequest)(nil),                    // 2: user.v1.GetUserRequest
+	(*GetUserResponse)(nil),                   // 3: user.v1.GetUserResponse
+	(*CreateUserProfileRequest)(nil),          // 4: user.v1.CreateUserProfileRequest
+	(*CreateUserProfileResponse)(nil),         // 5: user.v1.CreateUserProfileResponse
+	(*PersonalTask)(nil),                      // 6: user.v1.PersonalTask
+	(*PersonalTaskFields)(nil),                // 7: user.v1.PersonalTaskFields
+	(*GetPersonalTasksRequest)(nil),           // 8: user.v1.GetPersonalTasksRequest
+	(*GetPersonalTasksResponse)(nil),          // 9: user.v1.GetPersonalTasksResponse
+	(*CreatePersonalTaskRequest)(nil),         // 10: user.v1.CreatePersonalTaskRequest
+	(*UpdatePersonalTaskRequest)(nil),         // 11: user.v1.UpdatePersonalTaskRequest
+	(*SetPersonalTaskCompletionRequest)(nil),  // 12: user.v1.SetPersonalTaskCompletionRequest
+	(*DeletePersonalTaskRequest)(nil),         // 13: user.v1.DeletePersonalTaskRequest
+	(*CreatePersonalTaskResponse)(nil),        // 14: user.v1.CreatePersonalTaskResponse
+	(*UpdatePersonalTaskResponse)(nil),        // 15: user.v1.UpdatePersonalTaskResponse
+	(*SetPersonalTaskCompletionResponse)(nil), // 16: user.v1.SetPersonalTaskCompletionResponse
+	(*DeletePersonalTaskResponse)(nil),        // 17: user.v1.DeletePersonalTaskResponse
+	(*v1.UserProfile)(nil),                    // 18: common.v1.UserProfile
+	(*v11.SubmitBetaApplicationRequest)(nil),  // 19: user.v1.SubmitBetaApplicationRequest
+	(*emptypb.Empty)(nil),                     // 20: google.protobuf.Empty
+	(*v11.GetBetaStatusResponse)(nil),         // 21: user.v1.GetBetaStatusResponse
 }
 var file_user_proto_depIdxs = []int32{
-	6, // 0: user.v1.GetRangeUsersByIdResponse.users:type_name -> common.v1.UserProfile
-	6, // 1: user.v1.GetUserResponse.user:type_name -> common.v1.UserProfile
-	6, // 2: user.v1.CreateUserProfileResponse.user:type_name -> common.v1.UserProfile
-	2, // 3: user.v1.UserService.GetUser:input_type -> user.v1.GetUserRequest
-	4, // 4: user.v1.UserService.CreateUserProfile:input_type -> user.v1.CreateUserProfileRequest
-	0, // 5: user.v1.UserService.GetRangeUsersById:input_type -> user.v1.GetRangeUsersByIdRequest
-	7, // 6: user.v1.UserService.SubmitBetaApplication:input_type -> user.v1.SubmitBetaApplicationRequest
-	8, // 7: user.v1.UserService.GetBetaStatus:input_type -> google.protobuf.Empty
-	3, // 8: user.v1.UserService.GetUser:output_type -> user.v1.GetUserResponse
-	5, // 9: user.v1.UserService.CreateUserProfile:output_type -> user.v1.CreateUserProfileResponse
-	1, // 10: user.v1.UserService.GetRangeUsersById:output_type -> user.v1.GetRangeUsersByIdResponse
-	8, // 11: user.v1.UserService.SubmitBetaApplication:output_type -> google.protobuf.Empty
-	9, // 12: user.v1.UserService.GetBetaStatus:output_type -> user.v1.GetBetaStatusResponse
-	8, // [8:13] is the sub-list for method output_type
-	3, // [3:8] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	18, // 0: user.v1.GetRangeUsersByIdResponse.users:type_name -> common.v1.UserProfile
+	18, // 1: user.v1.GetUserResponse.user:type_name -> common.v1.UserProfile
+	18, // 2: user.v1.CreateUserProfileResponse.user:type_name -> common.v1.UserProfile
+	6,  // 3: user.v1.GetPersonalTasksResponse.tasks:type_name -> user.v1.PersonalTask
+	7,  // 4: user.v1.CreatePersonalTaskRequest.fields:type_name -> user.v1.PersonalTaskFields
+	7,  // 5: user.v1.UpdatePersonalTaskRequest.fields:type_name -> user.v1.PersonalTaskFields
+	6,  // 6: user.v1.CreatePersonalTaskResponse.task:type_name -> user.v1.PersonalTask
+	6,  // 7: user.v1.UpdatePersonalTaskResponse.task:type_name -> user.v1.PersonalTask
+	6,  // 8: user.v1.SetPersonalTaskCompletionResponse.task:type_name -> user.v1.PersonalTask
+	2,  // 9: user.v1.UserService.GetUser:input_type -> user.v1.GetUserRequest
+	4,  // 10: user.v1.UserService.CreateUserProfile:input_type -> user.v1.CreateUserProfileRequest
+	0,  // 11: user.v1.UserService.GetRangeUsersById:input_type -> user.v1.GetRangeUsersByIdRequest
+	19, // 12: user.v1.UserService.SubmitBetaApplication:input_type -> user.v1.SubmitBetaApplicationRequest
+	20, // 13: user.v1.UserService.GetBetaStatus:input_type -> google.protobuf.Empty
+	8,  // 14: user.v1.UserService.GetPersonalTasks:input_type -> user.v1.GetPersonalTasksRequest
+	10, // 15: user.v1.UserService.CreatePersonalTask:input_type -> user.v1.CreatePersonalTaskRequest
+	11, // 16: user.v1.UserService.UpdatePersonalTask:input_type -> user.v1.UpdatePersonalTaskRequest
+	12, // 17: user.v1.UserService.SetPersonalTaskCompletion:input_type -> user.v1.SetPersonalTaskCompletionRequest
+	13, // 18: user.v1.UserService.DeletePersonalTask:input_type -> user.v1.DeletePersonalTaskRequest
+	3,  // 19: user.v1.UserService.GetUser:output_type -> user.v1.GetUserResponse
+	5,  // 20: user.v1.UserService.CreateUserProfile:output_type -> user.v1.CreateUserProfileResponse
+	1,  // 21: user.v1.UserService.GetRangeUsersById:output_type -> user.v1.GetRangeUsersByIdResponse
+	20, // 22: user.v1.UserService.SubmitBetaApplication:output_type -> google.protobuf.Empty
+	21, // 23: user.v1.UserService.GetBetaStatus:output_type -> user.v1.GetBetaStatusResponse
+	9,  // 24: user.v1.UserService.GetPersonalTasks:output_type -> user.v1.GetPersonalTasksResponse
+	14, // 25: user.v1.UserService.CreatePersonalTask:output_type -> user.v1.CreatePersonalTaskResponse
+	15, // 26: user.v1.UserService.UpdatePersonalTask:output_type -> user.v1.UpdatePersonalTaskResponse
+	16, // 27: user.v1.UserService.SetPersonalTaskCompletion:output_type -> user.v1.SetPersonalTaskCompletionResponse
+	17, // 28: user.v1.UserService.DeletePersonalTask:output_type -> user.v1.DeletePersonalTaskResponse
+	19, // [19:29] is the sub-list for method output_type
+	9,  // [9:19] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_user_proto_init() }
@@ -441,13 +1206,16 @@ func file_user_proto_init() {
 		(*GetUserRequest_Username)(nil),
 	}
 	file_user_proto_msgTypes[4].OneofWrappers = []any{}
+	file_user_proto_msgTypes[6].OneofWrappers = []any{}
+	file_user_proto_msgTypes[7].OneofWrappers = []any{}
+	file_user_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_proto_rawDesc), len(file_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -14,6 +14,12 @@ service UserService {
   rpc GetRangeUsersById(GetRangeUsersByIdRequest) returns (GetRangeUsersByIdResponse);
   rpc SubmitBetaApplication(SubmitBetaApplicationRequest) returns (google.protobuf.Empty);
   rpc GetBetaStatus(google.protobuf.Empty) returns (GetBetaStatusResponse);
+
+  rpc GetPersonalTasks(GetPersonalTasksRequest) returns (GetPersonalTasksResponse);
+  rpc CreatePersonalTask(CreatePersonalTaskRequest) returns (CreatePersonalTaskResponse);
+  rpc UpdatePersonalTask(UpdatePersonalTaskRequest) returns (UpdatePersonalTaskResponse);
+  rpc SetPersonalTaskCompletion(SetPersonalTaskCompletionRequest) returns (SetPersonalTaskCompletionResponse);
+  rpc DeletePersonalTask(DeletePersonalTaskRequest) returns (DeletePersonalTaskResponse);
 }
 
 message GetRangeUsersByIdRequest {
@@ -48,3 +54,69 @@ message CreateUserProfileRequest {
 message CreateUserProfileResponse {
   common.v1.UserProfile user = 1;
 }
+
+message PersonalTask {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  optional string due_date = 4;
+  optional string priority = 5;
+  optional string completed_at = 6;
+  string created_at = 7;
+  string updated_at = 8;
+}
+
+message PersonalTaskFields {
+  string title = 1;
+  string description = 2;
+  optional string due_date = 3;
+  optional string priority = 4;
+}
+
+message GetPersonalTasksRequest {
+  string user_id = 1;
+  bool completed = 2;
+  uint32 page = 3;
+  uint32 limit = 4;
+}
+
+message GetPersonalTasksResponse {
+  repeated PersonalTask tasks = 1;
+  optional uint32 next_page = 2;
+}
+
+message CreatePersonalTaskRequest {
+  string user_id = 1;
+  PersonalTaskFields fields = 2;
+}
+
+message UpdatePersonalTaskRequest {
+  string user_id = 1;
+  string task_id = 2;
+  PersonalTaskFields fields = 3;
+}
+
+message SetPersonalTaskCompletionRequest {
+  string user_id = 1;
+  string task_id = 2;
+  bool completed = 3;
+}
+
+message DeletePersonalTaskRequest {
+  string user_id = 1;
+  string task_id = 2;
+}
+
+message CreatePersonalTaskResponse {
+  PersonalTask task = 1;
+}
+
+message UpdatePersonalTaskResponse {
+  PersonalTask task = 1;
+}
+
+message SetPersonalTaskCompletionResponse {
+  PersonalTask task = 1;
+}
+
+message DeletePersonalTaskResponse {}
