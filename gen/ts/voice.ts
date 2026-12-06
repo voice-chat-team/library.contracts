@@ -49,6 +49,27 @@ export interface HandleLiveKitWebhookResponse {
   success: boolean;
 }
 
+export interface GetVoiceVideosRequest {
+  provider: string;
+  query?: string | undefined;
+  cursor?: string | undefined;
+}
+
+export interface VoiceCatalogVideo {
+  id: string;
+  title: string;
+  author?: string | undefined;
+  thumbnail?: string | undefined;
+  duration?: number | undefined;
+  embedUrl?: string | undefined;
+}
+
+export interface GetVoiceVideosResponse {
+  items: VoiceCatalogVideo[];
+  nextCursor?: string | undefined;
+  available?: boolean | undefined;
+}
+
 export const VOICE_V1_PACKAGE_NAME = "voice.v1";
 
 export interface VoiceServiceClient {
@@ -57,6 +78,8 @@ export interface VoiceServiceClient {
   getGuildVoiceParticipants(request: GetGuildVoiceParticipantsRequest): Observable<GetGuildVoiceParticipantsResponse>;
 
   handleLiveKitWebhook(request: HandleLiveKitWebhookRequest): Observable<HandleLiveKitWebhookResponse>;
+
+  getVoiceVideos(request: GetVoiceVideosRequest): Observable<GetVoiceVideosResponse>;
 }
 
 export interface VoiceServiceController {
@@ -74,11 +97,20 @@ export interface VoiceServiceController {
   handleLiveKitWebhook(
     request: HandleLiveKitWebhookRequest,
   ): Promise<HandleLiveKitWebhookResponse> | Observable<HandleLiveKitWebhookResponse> | HandleLiveKitWebhookResponse;
+
+  getVoiceVideos(
+    request: GetVoiceVideosRequest,
+  ): Promise<GetVoiceVideosResponse> | Observable<GetVoiceVideosResponse> | GetVoiceVideosResponse;
 }
 
 export function VoiceServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = ["joinVoiceChannel", "getGuildVoiceParticipants", "handleLiveKitWebhook"];
+    const grpcMethods: string[] = [
+      "joinVoiceChannel",
+      "getGuildVoiceParticipants",
+      "handleLiveKitWebhook",
+      "getVoiceVideos",
+    ];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
       GrpcMethod("VoiceService", method)(constructor.prototype[method], method, descriptor);

@@ -401,6 +401,210 @@ func (x *HandleLiveKitWebhookResponse) GetSuccess() bool {
 	return false
 }
 
+type GetVoiceVideosRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	Query         *string                `protobuf:"bytes,2,opt,name=query,proto3,oneof" json:"query,omitempty"`
+	Cursor        *string                `protobuf:"bytes,3,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetVoiceVideosRequest) Reset() {
+	*x = GetVoiceVideosRequest{}
+	mi := &file_voice_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetVoiceVideosRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetVoiceVideosRequest) ProtoMessage() {}
+
+func (x *GetVoiceVideosRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voice_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetVoiceVideosRequest.ProtoReflect.Descriptor instead.
+func (*GetVoiceVideosRequest) Descriptor() ([]byte, []int) {
+	return file_voice_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetVoiceVideosRequest) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GetVoiceVideosRequest) GetQuery() string {
+	if x != nil && x.Query != nil {
+		return *x.Query
+	}
+	return ""
+}
+
+func (x *GetVoiceVideosRequest) GetCursor() string {
+	if x != nil && x.Cursor != nil {
+		return *x.Cursor
+	}
+	return ""
+}
+
+type VoiceCatalogVideo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Author        *string                `protobuf:"bytes,3,opt,name=author,proto3,oneof" json:"author,omitempty"`
+	Thumbnail     *string                `protobuf:"bytes,4,opt,name=thumbnail,proto3,oneof" json:"thumbnail,omitempty"`
+	Duration      *uint32                `protobuf:"varint,5,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	EmbedUrl      *string                `protobuf:"bytes,6,opt,name=embed_url,json=embedUrl,proto3,oneof" json:"embed_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VoiceCatalogVideo) Reset() {
+	*x = VoiceCatalogVideo{}
+	mi := &file_voice_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VoiceCatalogVideo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VoiceCatalogVideo) ProtoMessage() {}
+
+func (x *VoiceCatalogVideo) ProtoReflect() protoreflect.Message {
+	mi := &file_voice_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VoiceCatalogVideo.ProtoReflect.Descriptor instead.
+func (*VoiceCatalogVideo) Descriptor() ([]byte, []int) {
+	return file_voice_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *VoiceCatalogVideo) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *VoiceCatalogVideo) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *VoiceCatalogVideo) GetAuthor() string {
+	if x != nil && x.Author != nil {
+		return *x.Author
+	}
+	return ""
+}
+
+func (x *VoiceCatalogVideo) GetThumbnail() string {
+	if x != nil && x.Thumbnail != nil {
+		return *x.Thumbnail
+	}
+	return ""
+}
+
+func (x *VoiceCatalogVideo) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+func (x *VoiceCatalogVideo) GetEmbedUrl() string {
+	if x != nil && x.EmbedUrl != nil {
+		return *x.EmbedUrl
+	}
+	return ""
+}
+
+type GetVoiceVideosResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*VoiceCatalogVideo   `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    *string                `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3,oneof" json:"next_cursor,omitempty"`
+	Available     *bool                  `protobuf:"varint,3,opt,name=available,proto3,oneof" json:"available,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetVoiceVideosResponse) Reset() {
+	*x = GetVoiceVideosResponse{}
+	mi := &file_voice_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetVoiceVideosResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetVoiceVideosResponse) ProtoMessage() {}
+
+func (x *GetVoiceVideosResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voice_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetVoiceVideosResponse.ProtoReflect.Descriptor instead.
+func (*GetVoiceVideosResponse) Descriptor() ([]byte, []int) {
+	return file_voice_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetVoiceVideosResponse) GetItems() []*VoiceCatalogVideo {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *GetVoiceVideosResponse) GetNextCursor() string {
+	if x != nil && x.NextCursor != nil {
+		return *x.NextCursor
+	}
+	return ""
+}
+
+func (x *GetVoiceVideosResponse) GetAvailable() bool {
+	if x != nil && x.Available != nil {
+		return *x.Available
+	}
+	return false
+}
+
 var File_voice_proto protoreflect.FileDescriptor
 
 const file_voice_proto_rawDesc = "" +
@@ -431,11 +635,39 @@ const file_voice_proto_rawDesc = "" +
 	"\vauth_header\x18\x02 \x01(\tR\n" +
 	"authHeader\"8\n" +
 	"\x1cHandleLiveKitWebhookResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess2\xc6\x02\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"\x80\x01\n" +
+	"\x15GetVoiceVideosRequest\x12\x1a\n" +
+	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x19\n" +
+	"\x05query\x18\x02 \x01(\tH\x00R\x05query\x88\x01\x01\x12\x1b\n" +
+	"\x06cursor\x18\x03 \x01(\tH\x01R\x06cursor\x88\x01\x01B\b\n" +
+	"\x06_queryB\t\n" +
+	"\a_cursor\"\xf0\x01\n" +
+	"\x11VoiceCatalogVideo\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1b\n" +
+	"\x06author\x18\x03 \x01(\tH\x00R\x06author\x88\x01\x01\x12!\n" +
+	"\tthumbnail\x18\x04 \x01(\tH\x01R\tthumbnail\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\x05 \x01(\rH\x02R\bduration\x88\x01\x01\x12 \n" +
+	"\tembed_url\x18\x06 \x01(\tH\x03R\bembedUrl\x88\x01\x01B\t\n" +
+	"\a_authorB\f\n" +
+	"\n" +
+	"_thumbnailB\v\n" +
+	"\t_durationB\f\n" +
+	"\n" +
+	"_embed_url\"\xb2\x01\n" +
+	"\x16GetVoiceVideosResponse\x121\n" +
+	"\x05items\x18\x01 \x03(\v2\x1b.voice.v1.VoiceCatalogVideoR\x05items\x12$\n" +
+	"\vnext_cursor\x18\x02 \x01(\tH\x00R\n" +
+	"nextCursor\x88\x01\x01\x12!\n" +
+	"\tavailable\x18\x03 \x01(\bH\x01R\tavailable\x88\x01\x01B\x0e\n" +
+	"\f_next_cursorB\f\n" +
+	"\n" +
+	"_available2\x9b\x03\n" +
 	"\fVoiceService\x12Y\n" +
 	"\x10JoinVoiceChannel\x12!.voice.v1.JoinVoiceChannelRequest\x1a\".voice.v1.JoinVoiceChannelResponse\x12t\n" +
 	"\x19GetGuildVoiceParticipants\x12*.voice.v1.GetGuildVoiceParticipantsRequest\x1a+.voice.v1.GetGuildVoiceParticipantsResponse\x12e\n" +
-	"\x14HandleLiveKitWebhook\x12%.voice.v1.HandleLiveKitWebhookRequest\x1a&.voice.v1.HandleLiveKitWebhookResponseB?Z=github.com/voice-chat-team/contracts/gen/go/voice/v1;voice_v1b\x06proto3"
+	"\x14HandleLiveKitWebhook\x12%.voice.v1.HandleLiveKitWebhookRequest\x1a&.voice.v1.HandleLiveKitWebhookResponse\x12S\n" +
+	"\x0eGetVoiceVideos\x12\x1f.voice.v1.GetVoiceVideosRequest\x1a .voice.v1.GetVoiceVideosResponseB?Z=github.com/voice-chat-team/contracts/gen/go/voice/v1;voice_v1b\x06proto3"
 
 var (
 	file_voice_proto_rawDescOnce sync.Once
@@ -449,7 +681,7 @@ func file_voice_proto_rawDescGZIP() []byte {
 	return file_voice_proto_rawDescData
 }
 
-var file_voice_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_voice_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_voice_proto_goTypes = []any{
 	(*VoiceParticipant)(nil),                  // 0: voice.v1.VoiceParticipant
 	(*JoinVoiceChannelRequest)(nil),           // 1: voice.v1.JoinVoiceChannelRequest
@@ -458,20 +690,26 @@ var file_voice_proto_goTypes = []any{
 	(*GetGuildVoiceParticipantsResponse)(nil), // 4: voice.v1.GetGuildVoiceParticipantsResponse
 	(*HandleLiveKitWebhookRequest)(nil),       // 5: voice.v1.HandleLiveKitWebhookRequest
 	(*HandleLiveKitWebhookResponse)(nil),      // 6: voice.v1.HandleLiveKitWebhookResponse
+	(*GetVoiceVideosRequest)(nil),             // 7: voice.v1.GetVoiceVideosRequest
+	(*VoiceCatalogVideo)(nil),                 // 8: voice.v1.VoiceCatalogVideo
+	(*GetVoiceVideosResponse)(nil),            // 9: voice.v1.GetVoiceVideosResponse
 }
 var file_voice_proto_depIdxs = []int32{
 	0, // 0: voice.v1.GetGuildVoiceParticipantsResponse.participants:type_name -> voice.v1.VoiceParticipant
-	1, // 1: voice.v1.VoiceService.JoinVoiceChannel:input_type -> voice.v1.JoinVoiceChannelRequest
-	3, // 2: voice.v1.VoiceService.GetGuildVoiceParticipants:input_type -> voice.v1.GetGuildVoiceParticipantsRequest
-	5, // 3: voice.v1.VoiceService.HandleLiveKitWebhook:input_type -> voice.v1.HandleLiveKitWebhookRequest
-	2, // 4: voice.v1.VoiceService.JoinVoiceChannel:output_type -> voice.v1.JoinVoiceChannelResponse
-	4, // 5: voice.v1.VoiceService.GetGuildVoiceParticipants:output_type -> voice.v1.GetGuildVoiceParticipantsResponse
-	6, // 6: voice.v1.VoiceService.HandleLiveKitWebhook:output_type -> voice.v1.HandleLiveKitWebhookResponse
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	8, // 1: voice.v1.GetVoiceVideosResponse.items:type_name -> voice.v1.VoiceCatalogVideo
+	1, // 2: voice.v1.VoiceService.JoinVoiceChannel:input_type -> voice.v1.JoinVoiceChannelRequest
+	3, // 3: voice.v1.VoiceService.GetGuildVoiceParticipants:input_type -> voice.v1.GetGuildVoiceParticipantsRequest
+	5, // 4: voice.v1.VoiceService.HandleLiveKitWebhook:input_type -> voice.v1.HandleLiveKitWebhookRequest
+	7, // 5: voice.v1.VoiceService.GetVoiceVideos:input_type -> voice.v1.GetVoiceVideosRequest
+	2, // 6: voice.v1.VoiceService.JoinVoiceChannel:output_type -> voice.v1.JoinVoiceChannelResponse
+	4, // 7: voice.v1.VoiceService.GetGuildVoiceParticipants:output_type -> voice.v1.GetGuildVoiceParticipantsResponse
+	6, // 8: voice.v1.VoiceService.HandleLiveKitWebhook:output_type -> voice.v1.HandleLiveKitWebhookResponse
+	9, // 9: voice.v1.VoiceService.GetVoiceVideos:output_type -> voice.v1.GetVoiceVideosResponse
+	6, // [6:10] is the sub-list for method output_type
+	2, // [2:6] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_voice_proto_init() }
@@ -479,13 +717,16 @@ func file_voice_proto_init() {
 	if File_voice_proto != nil {
 		return
 	}
+	file_voice_proto_msgTypes[7].OneofWrappers = []any{}
+	file_voice_proto_msgTypes[8].OneofWrappers = []any{}
+	file_voice_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_voice_proto_rawDesc), len(file_voice_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

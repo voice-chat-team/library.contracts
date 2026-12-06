@@ -8,6 +8,7 @@ service VoiceService {
   rpc JoinVoiceChannel(JoinVoiceChannelRequest) returns (JoinVoiceChannelResponse);
   rpc GetGuildVoiceParticipants(GetGuildVoiceParticipantsRequest) returns (GetGuildVoiceParticipantsResponse);
   rpc HandleLiveKitWebhook(HandleLiveKitWebhookRequest) returns (HandleLiveKitWebhookResponse);
+  rpc GetVoiceVideos(GetVoiceVideosRequest) returns (GetVoiceVideosResponse);
 }
 
 message VoiceParticipant {
@@ -45,4 +46,25 @@ message HandleLiveKitWebhookRequest {
 
 message HandleLiveKitWebhookResponse {
   bool success = 1;
+}
+
+message GetVoiceVideosRequest {
+  string provider = 1;
+  optional string query = 2;
+  optional string cursor = 3;
+}
+
+message VoiceCatalogVideo {
+  string id = 1;
+  string title = 2;
+  optional string author = 3;
+  optional string thumbnail = 4;
+  optional uint32 duration = 5;
+  optional string embed_url = 6;
+}
+
+message GetVoiceVideosResponse {
+  repeated VoiceCatalogVideo items = 1;
+  optional string next_cursor = 2;
+  optional bool available = 3;
 }

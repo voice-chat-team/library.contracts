@@ -22,6 +22,7 @@ const (
 	VoiceService_JoinVoiceChannel_FullMethodName          = "/voice.v1.VoiceService/JoinVoiceChannel"
 	VoiceService_GetGuildVoiceParticipants_FullMethodName = "/voice.v1.VoiceService/GetGuildVoiceParticipants"
 	VoiceService_HandleLiveKitWebhook_FullMethodName      = "/voice.v1.VoiceService/HandleLiveKitWebhook"
+	VoiceService_GetVoiceVideos_FullMethodName            = "/voice.v1.VoiceService/GetVoiceVideos"
 )
 
 // VoiceServiceClient is the client API for VoiceService service.
@@ -31,6 +32,7 @@ type VoiceServiceClient interface {
 	JoinVoiceChannel(ctx context.Context, in *JoinVoiceChannelRequest, opts ...grpc.CallOption) (*JoinVoiceChannelResponse, error)
 	GetGuildVoiceParticipants(ctx context.Context, in *GetGuildVoiceParticipantsRequest, opts ...grpc.CallOption) (*GetGuildVoiceParticipantsResponse, error)
 	HandleLiveKitWebhook(ctx context.Context, in *HandleLiveKitWebhookRequest, opts ...grpc.CallOption) (*HandleLiveKitWebhookResponse, error)
+	GetVoiceVideos(ctx context.Context, in *GetVoiceVideosRequest, opts ...grpc.CallOption) (*GetVoiceVideosResponse, error)
 }
 
 type voiceServiceClient struct {
@@ -71,6 +73,16 @@ func (c *voiceServiceClient) HandleLiveKitWebhook(ctx context.Context, in *Handl
 	return out, nil
 }
 
+func (c *voiceServiceClient) GetVoiceVideos(ctx context.Context, in *GetVoiceVideosRequest, opts ...grpc.CallOption) (*GetVoiceVideosResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetVoiceVideosResponse)
+	err := c.cc.Invoke(ctx, VoiceService_GetVoiceVideos_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VoiceServiceServer is the server API for VoiceService service.
 // All implementations must embed UnimplementedVoiceServiceServer
 // for forward compatibility.
@@ -78,6 +90,7 @@ type VoiceServiceServer interface {
 	JoinVoiceChannel(context.Context, *JoinVoiceChannelRequest) (*JoinVoiceChannelResponse, error)
 	GetGuildVoiceParticipants(context.Context, *GetGuildVoiceParticipantsRequest) (*GetGuildVoiceParticipantsResponse, error)
 	HandleLiveKitWebhook(context.Context, *HandleLiveKitWebhookRequest) (*HandleLiveKitWebhookResponse, error)
+	GetVoiceVideos(context.Context, *GetVoiceVideosRequest) (*GetVoiceVideosResponse, error)
 	mustEmbedUnimplementedVoiceServiceServer()
 }
 
@@ -96,6 +109,9 @@ func (UnimplementedVoiceServiceServer) GetGuildVoiceParticipants(context.Context
 }
 func (UnimplementedVoiceServiceServer) HandleLiveKitWebhook(context.Context, *HandleLiveKitWebhookRequest) (*HandleLiveKitWebhookResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method HandleLiveKitWebhook not implemented")
+}
+func (UnimplementedVoiceServiceServer) GetVoiceVideos(context.Context, *GetVoiceVideosRequest) (*GetVoiceVideosResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetVoiceVideos not implemented")
 }
 func (UnimplementedVoiceServiceServer) mustEmbedUnimplementedVoiceServiceServer() {}
 func (UnimplementedVoiceServiceServer) testEmbeddedByValue()                      {}
@@ -172,6 +188,24 @@ func _VoiceService_HandleLiveKitWebhook_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VoiceService_GetVoiceVideos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetVoiceVideosRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VoiceServiceServer).GetVoiceVideos(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VoiceService_GetVoiceVideos_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VoiceServiceServer).GetVoiceVideos(ctx, req.(*GetVoiceVideosRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VoiceService_ServiceDesc is the grpc.ServiceDesc for VoiceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +224,10 @@ var VoiceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "HandleLiveKitWebhook",
 			Handler:    _VoiceService_HandleLiveKitWebhook_Handler,
+		},
+		{
+			MethodName: "GetVoiceVideos",
+			Handler:    _VoiceService_GetVoiceVideos_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
