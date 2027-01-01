@@ -10,4 +10,5 @@ export const PROTO_PATHS = {
   VOICE: join(__dirname, "../../proto/voice.proto"),
   BOARDS: join(__dirname, "../../proto/boards.proto"),
   FILES: join(__dirname, "../../proto/files.proto"),
+  FRIENDS: join(__dirname, "../../proto/friends.proto"),
 } as const;

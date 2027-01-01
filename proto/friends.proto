@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package friends.v1;
+
+option go_package = "github.com/voice-chat-team/contracts/gen/go/friends/v1;friends_v1";
+
+import "common.proto";
+
+service FriendService {
+  rpc GetUserFriends(GetUserFriendsRequest) returns (GetUserFriendsResponse);
+  rpc RemoveFriend(RemoveFriendRequest) returns (RemoveFriendResponse);
+
+
+  rpc SendFriendInvite(SendFriendInviteRequest) returns (SendFriendInviteResponse);
+  rpc GetIncomingInvites(GetIncomingInvitesRequest) returns (GetIncomingInvitesResponse);
+  rpc AcceptFriendInvite(AcceptFriendInviteRequest) returns (AcceptFriendInviteResponse);
+  rpc DeclineFriendInvite(DeclineFriendInviteRequest) returns (DeclineFriendInviteResponse);
+}
+
+enum FriendInviteStatus {
+  FRIEND_INVITE_STATUS_UNSPECIFIED = 0;
+  FRIEND_INVITE_STATUS_PENDING = 1;
+  FRIEND_INVITE_STATUS_ACCEPTED = 2;
+  FRIEND_INVITE_STATUS_DECLINED = 3;
+}
+
+message FriendInvite {
+  string invite_id = 1;
+  common.v1.UserProfile sender = 2;
+  string receiver_id = 3;
+  FriendInviteStatus status = 4;
+  string created_at = 5;
+}
+
+message GetUserFriendsRequest {
+  string user_id = 1;
+  optional string query = 2;
+}
+
+message GetUserFriendsResponse {
+  repeated common.v1.UserProfile friends = 2;
+}
+
+message RemoveFriendRequest {
+  string user_id = 1;
+  string friend_user_id = 2;
+}
+
+message RemoveFriendResponse {}
+
+message SendFriendInviteRequest {
+  string user_id = 1;
+  string friend_user_id = 2;
+}
+
+message SendFriendInviteResponse {
+  reserved 1, 2;
+  reserved "status", "friend_user_id";
+
+  FriendInvite invite = 3;
+}
+
+message GetIncomingInvitesRequest {
+  string user_id = 1;
+}
+
+message GetIncomingInvitesResponse {
+  reserved 2;
+  reserved "incoming_requests";
+
+  repeated FriendInvite invites = 3;
+}
+
+message AcceptFriendInviteRequest {
+  string user_id = 1;
+  string invite_id = 2;
+}
+
+message AcceptFriendInviteResponse {
+  FriendInvite invite = 1;
+}
+
+message DeclineFriendInviteRequest {
+  string user_id = 1;
+  string invite_id = 2;
+}
+
+message DeclineFriendInviteResponse {
+  FriendInvite invite = 1;
+}
